@@ -1,4 +1,24 @@
-# FlyTogether · current local build
+# FlyTogether
+
+**Fly together. Save together.** FlyTogether helps people travelling the same route on compatible dates form a group and request a fare together.
+
+## Problem statement
+
+Imagine ten people planning to fly from Bengaluru to New Delhi on the same day. They search and book separately, so none of them knows the other nine are interested in the same trip. Together, they might qualify for an airline group quote. Individually, they may never see that option.
+
+For solo travellers, students and small families, finding enough people is only the first hurdle. Someone still has to coordinate dates, contact airlines, compare baggage allowances and cancellation terms, and make sure everyone agrees to the final price.
+
+## How FlyTogether solves it
+
+1. **Find people on the same route.** Travellers enter their cities, dates and preferences. They can match automatically, browse open groups or start a private group by invitation. Joining is free.
+2. **Request a group fare.** Once the group reaches its target, a FlyTogether coordinator can request airline quotes on behalf of the group. Reaching the target does not guarantee a discount.
+3. **Compare offers and vote.** Members compare fares, departure times, baggage and terms. The Super Admin reviews the votes and selects the final offer.
+4. **Decide individually.** Each traveller can review the exact itinerary, fare and FlyTogether service fee before accepting or declining. Only those who accept proceed to verification, deposit and balance payment.
+
+**Prototype status**
+The demo simulates airline quotes, verification, payments and tickets. The fares and savings shown are examples. No real bookings or charges are made.
+
+## Run the demo locally
 
 Double-click Start.cmd on this computer. Wait for the ready message. If the browser does not open, type http://127.0.0.1:4317/ in Edge. The launcher checks the homepage and trip list, and reuses a running server. If it reports a timeout, close any old FlyTogether terminal window and retry. Leave a new server window open. The launcher tries the installed Codex Node runtime, then node on PATH. Alternatively use Node 24 and run node server.mjs from this directory. Open http://127.0.0.1:4317 in Edge or Chrome. Keep the server running. Close the server window to stop. There are no npm packages to install for this version.
 
