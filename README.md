@@ -2,7 +2,7 @@
 
 **Fly together. Save together.** FlyTogether helps people travelling the same route on compatible dates form a group and request a fare together.
 
-[Open the private online demo](https://flytogether-mobile-ft1048.indigoray8192.chatgpt.site) (owner account required, no local server needed).
+[Try the public FlyTogether demo](https://flytogether-mobile-ft1048.indigoray8192.chatgpt.site) on your phone or laptop. No installation or local server required.
 
 For the latest version, [run the demo locally](#run-the-demo-locally).
 
@@ -47,9 +47,9 @@ The server creates demo.sqlite on first change. Keep it private. To start over s
 This local role simulator allows anyone on this computer to choose Owner. Use fictional data only. Never expose this server publicly. See REQUIREMENTS.md for the product decisions. The original handover and older prototype are kept separately.
 
 
-## Phone demo (21 December 2026)
+## Public demo
 
-Open https://flytogether-mobile-ft1048.indigoray8192.chatgpt.site from your phone and sign in with the same ChatGPT account. This owner-only site runs independently of the laptop. No real passenger records are uploaded. Use the same fictional sign-in details as above. The phone version uses browser storage instead of SQLite. Clearing site data resets it. Separate browsers and devices do not sync. If storage is blocked, the demo lasts only until reload.
+Anyone with the demo link can explore sample trips. Choose **Sign in** and **Fill demo passenger** to try a booking. Use fictional details only. The demo desk simulates staff roles within your own browser. The online version uses browser storage instead of SQLite. Clearing site data resets it. Separate browsers and devices do not sync. If storage is blocked, the demo lasts only until reload.
 
 Run node build-mobile.mjs then node test-mobile.mjs to generate and check FlyTogether-Mobile.html. Copy only the HTML as dist/index.html for a Sites update. The tests cover demo logic and screen generation. Visual and physical phone testing remain unverified.
 
