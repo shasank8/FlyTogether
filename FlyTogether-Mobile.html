@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlyTogether • Group fares</title>
+<meta name="theme-color" content="#09275a">
+<meta name="description" content="Find travellers heading your way, compare group flight offers and choose before you pay. Explore the FlyTogether demo.">
+<meta property="og:title" content="FlyTogether • Group fares">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Join a group for free and compare negotiated flight offers. Try a simulated booking.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231852d2'/%3E%3Cpath d='M6 19 33 7 22 34 18 22Z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--blue:#174fc6;--navy:#102749;--muted:#536780;--line:#d9e2ef;--shadow:0 3px 5px #152d5204,0 9px 25px #132f5509}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:var(--navy);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,.wrap{max-width:1248px;margin:auto;padding-inline:32px}
+main{min-height:65vh;padding-block:24px 56px;outline:none}
+header,nav,form,.row,.spread,footer .wrap,.banner,.subnav,.filters,.topline,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.spread,footer .wrap,.subnav,.topline{justify-content:space-between}
+header{padding-block:14px}
+.head{background:white;border-bottom:1px solid #e4ebf6}
+aside{background:#fff5de;color:#654e1e;font-size:13px}
+.banner{justify-content:center;gap:4px 16px;text-align:center}
+.banner a{font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:7px 0;color:inherit}
+a{color:var(--blue);font-weight:600;text-underline-offset:4px}
+.brand{display:inline-flex;gap:0;align-items:center;font-weight:800;font-size:23px;letter-spacing:-1px;text-decoration:none;color:var(--navy)}
+.brand span{color:var(--blue)}.brand svg{background:var(--blue);color:white;padding:6px;margin-right:9px;width:36px;height:36px;border-radius:12px}
+nav{gap:5px}nav a,.back{display:inline-flex;align-items:center;min-height:44px;justify-content:center;line-height:1.2;text-decoration:none;color:var(--muted);padding:9px 15px;border-radius:10px;font-size:15px}
+nav a[aria-current],nav a:hover{background:#ebf2ff;color:var(--blue)}
+nav a.sign{color:var(--blue);border:1px solid #b7c9e9;margin-left:8px;padding-inline:22px}
+.back{color:var(--blue);padding-left:0;gap:6px}
+h1,h2,h3,p{margin:0 0 12px}h1,h2,h3{line-height:1.2;letter-spacing:-.035em}h1{font-size:clamp(28px,3.5vw,39px)}h2{font-size:24px}h3{font-size:19px}
+button,input,select{border-radius:10px;font:inherit;background:white;color:inherit;border:1px solid #cdd8e8;max-width:100%;padding:0 12px;height:46px;transition:background .17s,box-shadow .17s,border-color .17s,transform .17s}
+button,.button{display:inline-flex;justify-content:center;align-items:center;gap:7px;vertical-align:middle;color:var(--blue);font-weight:650;font-size:15px;cursor:pointer}
+button:hover,.role:hover{border-color:#6e9bed;background:#f1f6ff}
+button.primary,.button.primary{background:var(--blue);border:1px solid var(--blue);color:white;box-shadow:0 3px 7px #1555ce1c}
+button.primary:hover{background:#0c3fae}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.65;cursor:wait}
+button+button{margin-left:4px}
+:focus-visible{outline:3px solid #427de3;outline-offset:3px}
+small,label,.hint{font-size:14px;color:var(--muted)}label{flex:1;min-width:140px;font-weight:600;display:block}
+input,select{min-width:0;display:block;width:100%;margin-top:6px;color:var(--navy);font-weight:450;font-size:16px}
+input::placeholder{color:#687d98}input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue)}
+/* Keep the native picker interactive. Only its single-line mirror is painted. */
+.picker{display:flex;position:relative;align-items:center;justify-content:space-between;gap:6px;min-width:0;height:46px;padding:0 12px;margin-top:6px;border:1px solid #cdd8e8;border-radius:10px;background:white;color:var(--navy);font-size:16px;font-weight:450}
+.picker>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.picker:after{content:"";width:7px;height:7px;flex:none;border:solid #466184;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+.picker:focus-within{outline:3px solid #427de3;outline-offset:3px}
+select{-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:none!important;line-height:normal;white-space:nowrap}
+select::picker-icon{display:none;content:none}
+.picker select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0;padding:0;z-index:1}
+.sort .picker{width:194px;max-width:100%;font-size:14px;font-weight:600;margin:0}
+.day{gap:6px;padding-right:6px}.day svg{color:var(--blue);flex-shrink:0}
+@media(max-width:630px){.search .picker{padding:0 10px}.day{padding-inline:7px;gap:5px;font-size:14px}.day svg{width:16px}}
+@media(max-width:370px){.search form label:has(.day){grid-column:1/-1}.search form label:last-of-type{grid-column:1/-1}}
+select::-ms-expand{display:none}
+form{align-items:flex-end;margin:16px 0}form:last-child{margin-bottom:0}
+section,article,.panel{background:white;border:1px solid #e0e7f2;border-radius:16px;box-shadow:var(--shadow);padding:24px;overflow-wrap:anywhere;min-width:0}
+section{margin:18px 0}section button{margin-block:3px}form button{margin-block:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(335px,100%),1fr));gap:20px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#061f4b 3%,#113d88 54%,#408de4);color:white;border-radius:24px;padding:42px 5% 96px}
+.hero .sky{position:absolute;right:0;bottom:0;height:100%;width:54%;z-index:-1;pointer-events:none}
+.hero h1{font-size:clamp(40px,4.8vw,62px);font-weight:750;letter-spacing:-.046em;line-height:1.02;margin:0 0 18px}
+.hero p{max-width:48%;color:#ecf4ff;margin:0;line-height:1.55;font-size:17px}
+em{font-style:normal;color:#ffda86}
+.search{margin:-65px 3% 0;position:relative;padding:22px 24px 25px;box-shadow:0 12px 40px #0d326313,0 3px 6px #10274906}
+.search form{display:grid;margin:0;gap:12px;grid-template-columns:1.22fr 1.22fr 1.18fr .9fr .96fr 1.13fr auto}
+.search label{min-width:0;position:relative}
+.search .primary{padding-inline:18px}
+.icon{width:18px;height:18px;display:inline-block;flex:none;vertical-align:middle}
+.caption{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#405675}
+.caption svg{width:16px;height:16px;color:#496c9c}
+.swap{border-radius:50%;width:34px;height:34px;min-height:0;position:absolute;bottom:6px;left:-23px;background:white;z-index:2;padding:0;box-shadow:0 2px 5px #0c306718}
+.origin input{padding-right:19px}.destination input{padding-left:20px}
+.day{height:46px;margin-top:6px;position:relative;display:flex;align-items:center;background:white;border:1px solid #cdd8e8;color:var(--navy);padding-left:10px;border-radius:10px;font-size:16px;font-weight:450;white-space:nowrap}
+.day input{margin:0;opacity:0;position:absolute;inset:0;cursor:pointer;height:100%;padding:0}.day:focus-within{outline:3px solid #427de3;outline-offset:3px}
+.day input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.assurance{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:center;font-size:14px;color:#47607e;margin:21px 0 34px}
+.assurance span{display:flex;gap:6px;align-items:center}.assurance svg{color:#14816a}
+.topline{margin:18px 0 16px}.topline h2{margin:0}.subnav{margin:0 0 18px}.filters{gap:6px}.filters button,.linkbtn{background:transparent;border:1px solid transparent;height:44px;font-size:14px;color:#546681}
+.filters button{margin:0;border-radius:24px;padding:0 16px}.filters button[aria-pressed=true]{border-color:#bfd1f6;background:#e7efff;color:#164cc2}
+.linkbtn{color:var(--blue);padding-inline:6px}.linkbtn:hover{text-decoration:underline}
+.sort{display:flex;align-items:center;gap:10px;flex:none}
+.flight{display:flex;flex-direction:column;gap:15px;padding:20px 22px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.flight:hover{transform:translateY(-3px);box-shadow:0 10px 26px #173e7010;border-color:#bed3f0}
+.flight .spread{gap:6px}.id{font-size:13px;font-weight:650;color:#5a6e86;letter-spacing:.035em}
+.badge,.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:7px;background:#ebf3ff;color:#1e54af;font-size:13px;font-weight:650}
+.badge.met{background:#dcf6eb;color:#08664d}.badge.soon{background:#fff2d0;color:#90530b}.badge.full{background:#eef0f3;color:#45576a}
+.chip{padding:3px 0;background:none;font-size:14px;color:var(--muted);font-weight:500}.chip svg{width:16px}
+.route{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(62px,1fr) minmax(0,1fr);gap:5px;margin:0;letter-spacing:-.02em}
+.route span:last-child{text-align:right}.route b{display:block;font-size:30px;line-height:1.15}.route b.city{font-size:20px}.route small{display:block;font-weight:450;margin-top:3px;letter-spacing:0}
+.track{display:flex;align-items:center;gap:6px;color:var(--blue);margin-top:9px}.track:before,.track:after{content:"";flex:1;border-top:1.5px dashed #92afd8}.track svg{width:22px;height:22px;transform:rotate(45deg)}
+.flight time{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.flight time svg{color:var(--blue)}.flight .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:-8px}
+.seats{margin-top:auto;border-top:1px dashed #d3dfef;padding-top:14px;font-size:14px}.seats .spread{font-size:14px}.seats small{font-size:13px}
+.meter{height:6px;border-radius:6px;background:#e7edf6;position:relative;margin:10px 0 6px}
+.meter i{display:block;border-radius:6px;background:#2764da;height:100%}.meter i.done{background:#109977}
+.flight .cost{color:#49607b;font-size:14px;font-weight:650;display:flex;align-items:center;flex-wrap:wrap;gap:6px}.flight .save{background:#dcf6eb;color:#08664d;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}.flight button{padding:0 16px;border-color:#bcd0f7}
+.airmenu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;background:white;border:1px solid #cdd8e8;border-radius:12px;box-shadow:0 12px 28px #0d326318;max-height:240px;overflow:auto;padding:5px;margin:0;list-style:none}.airmenu[hidden]{display:none}
+.airmenu li{width:100%;justify-content:space-between;height:auto;display:flex;align-items:center;cursor:pointer;gap:6px;min-height:44px;padding:7px 10px;border:0;border-radius:8px;font-size:14px;font-weight:500;color:var(--navy);background:transparent;margin:0}
+.airmenu li:hover,.airmenu li[aria-selected=true]{background:#ebf2ff;color:var(--blue)}
+.airmenu b{font-size:12px;font-weight:700;color:var(--blue);background:#ebf3ff;padding:2px 7px;border-radius:6px}
+.airdot{width:8px;height:8px;border-radius:50%;flex:none}
+.narrow{max-width:640px;margin:0 auto}.narrow form{display:grid;grid-template-columns:1fr 1fr}.narrow form label{min-width:0}.narrow form button,.narrow form label:only-of-type,.narrow form label:nth-last-child(2):nth-child(odd){grid-column:1/-1}
+.role{padding:17px;border-radius:14px;border:1px solid var(--line);background:white;text-align:left;align-items:flex-start;flex-direction:column;height:auto;color:var(--navy);font-size:18px;gap:5px;margin:0}.role small{font-weight:450}
+.empty{text-align:center;padding-block:42px}.empty>.icon{color:var(--blue);width:32px;height:32px;margin-bottom:8px}
+.empty .actions{justify-content:center}.empty p,.intro{color:var(--muted)}.actions{gap:10px}
+.steps{margin:38px 0 22px}.steps ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:20px 0 0}
+.steps li{display:flex;gap:14px}.steps strong{display:grid;place-items:center;flex:none;background:#eaf1ff;width:38px;height:38px;color:#1649b2;border-radius:50%}.steps h3{font-size:17px;margin-bottom:6px}
+details{padding:14px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--muted)}
+footer{background:#fff;border-top:1px solid var(--line);padding:30px 0}footer p{margin:6px 0;color:var(--muted);font-size:14px}
+footer .wrap>div:last-child{display:flex;flex-wrap:wrap;gap:18px;font-size:15px}
+hr{border:0;border-top:1px dashed var(--line);margin:18px 0}#toast{position:fixed;z-index:9;bottom:18px;left:5%;padding:12px 18px;border-radius:12px;background:#0e294b;color:white;max-width:90%;pointer-events:none}#toast:empty{display:none}
+.busy{cursor:progress}.busy button{pointer-events:none;opacity:.68}
+.loader{display:flex;align-items:center;gap:10px;margin:52px auto;justify-content:center}.loader:before{content:"";border:3px solid #cedbf4;border-top-color:var(--blue);border-radius:50%;height:18px;width:18px;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1199px){
+.search form{grid-template-columns:repeat(4,minmax(0,1fr))}.search .primary{grid-column:span 2}.hero p{max-width:53%}
+}
+@media(max-width:815px){
+main,header,.wrap{padding-inline:16px}.search{margin:-50px 12px 0;padding:18px}.search form{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:33px 26px 80px}.hero .sky{right:-10%;opacity:.76}.hero p{max-width:66%;font-size:16px}.grid{gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))}.steps ol{grid-template-columns:1fr}.assurance{gap:8px 16px}
+}
+@media(max-width:630px){
+body{font-size:16px}.banner{gap:0 8px;padding:0 8px;font-size:12px}.banner a{display:flex;align-items:center;min-height:44px}
+header{gap:7px;padding-block:10px}.brand{font-size:20px}.brand svg{width:30px;height:30px;padding:5px;margin-right:6px}
+nav{gap:1px}nav a,nav a.sign{padding:6px 9px;margin:0;font-size:14px}header nav.multi{order:3;flex-basis:100%;overflow:auto;flex-wrap:nowrap}nav a{white-space:nowrap}header nav.guest{flex-basis:100%;justify-content:space-between;flex-wrap:wrap}
+main{padding:12px 12px 30px}.hero{border-radius:18px;padding:24px 17px 62px}.hero h1{font-size:clamp(30px,7.8vw,42px);margin-bottom:12px}.hero p{font-size:15px;max-width:100%}.hero .sky{right:-13%;width:56%;bottom:29%;height:76%;opacity:.83}
+.search{margin:-44px 6px 0;padding:14px}.search form{gap:12px 10px}.search input,.search select{padding-left:8px}.search .destination input{padding-left:17px}.search .origin input{padding-right:18px}
+.caption{font-size:13px}.swap{height:44px;width:44px;left:-27px;bottom:1px;background:transparent;box-shadow:none;border:0}.swap svg{background:white;border:1px solid var(--line);height:31px;width:31px;border-radius:50%;padding:5px}
+.assurance{margin:18px 0 24px;font-size:13px;gap:4px 14px}.assurance span{max-width:100%;justify-content:center;text-align:center}.filters{gap:2px}.filters button{padding:0 11px}
+.topline{gap:5px}.sort{width:100%;justify-content:space-between}.topline h2{font-size:22px}.subnav{gap:8px}section,article,.panel{padding:18px}
+.narrow form{grid-template-columns:minmax(0,1fr)}label{flex-basis:100%}.steps{margin:26px 0 0}.flight{padding:18px}.route b{font-size:27px}button+button{margin:2px 0}
+}
+@media(max-width:375px){.search{margin-inline:0;padding:12px}.day{font-size:14px;padding-left:6px}.hero .sky{opacity:.46}.hero h1{font-size:28px}.caption{gap:4px}.banner{font-size:12px}.banner span{max-width:205px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.search input[list]::-webkit-calendar-picker-indicator{display:none!important}
+#results{scroll-margin-top:16px}
+.banner span{text-wrap:balance}
+.flight time{flex-wrap:wrap}
+header nav.multi{flex-basis:100%;order:3}
+header nav.multi a{font-size:14px;padding-inline:10px}
+header>.row{max-width:100%;overflow-wrap:anywhere}
+section form button{height:auto;min-height:46px;padding-block:8px}
+.search .primary{height:46px;min-height:46px;white-space:nowrap}
+.narrow>.flight{margin-top:12px}
+.narrow>.flight form{flex-basis:100%;display:flex}
+.narrow>.flight form label{flex:1 1 230px}
+#results .flight .meta .chip{background:#f3f7fd;border-radius:7px;padding:4px 8px}
+#results .flight .meta{gap:6px}
+@media(max-width:630px){.hero .sky{right:-8%;width:50%;height:64%;bottom:33%}.search .caption{gap:4px}.search form>div{min-width:0}.search select{padding-right:25px;background-position:right 8px center}.search .day input{font-size:16px}.search input{font-size:16px}.search .origin input{padding-right:15px}.flight .cost{flex:1 1 90px}.topline .actions{flex-wrap:wrap}.banner{justify-content:space-evenly}.banner span{flex:0 1 auto;max-width:68%}.role{margin:0}footer a{min-height:44px;display:inline-flex;align-items:center}footer .wrap>div:last-child{gap:0 14px}}
+@media(max-width:360px){.search .caption{font-size:12px}.search .caption svg{width:14px}.hero .sky{right:-13%}.guest a{padding:6px}}
+.airmenu{min-width:min(222px,80vw);right:auto;width:100%}.destination .airmenu{right:0;left:auto}
+.origin,.destination{position:relative;display:block;min-width:0}
+.airmenu li span{overflow-wrap:anywhere}
+.sample-note{font-size:14px;color:var(--muted);margin:0 0 16px}
+@media(max-width:630px){.flight .cost{min-width:104px}}
+</style></head><body>
+<aside></aside><div class="head"><header></header></div>
+<main tabindex="-1"><div class="loader" role="status">Opening FlyTogether…</div></main>
+<footer></footer><div id="toast" role="status"></div>
+<script>
+const mobileDemo=(()=>{
+const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+const day=n=>new Date(Date.now()+n*86400000).toISOString().slice(0,10)
+const rights={Manager:'groups airlines support booking passengers',Support:'support',Finance:'status',Coordinator:'airlines groups',Custom:''}
+const initial={users:{},staff:rights,logs:[],tickets:[],target:10,cap:30,fee:5,mode:'%',deposit:20,airlines:['IndiGo','Air India','Air India Express','Akasa Air','SpiceJet'],groups:['Bengaluru|New Delhi','Mumbai|Goa','Hyderabad|Mumbai','Chennai|Kolkata','Kochi|Bengaluru','Pune|Jaipur'].map((s,i)=>{
+ const [from,to]=s.split('|')
+ return {from,to,date:day(14+i),flex:2,time:'Any',air:'Any',base:[9,7,12,6,8,4][i],target:10,cap:30,estFare:[4250,3190,3480,4690,2490,3850][i],savePct:[18,22,16,15,20,14][i],id:'FT-'+(1048+i),members:[],quotes:[],stage:'Open',enquiry:i===2?'Automatic draft ready':''}
+})}
+// Supply sample estimates to older saved demos without changing any negotiated fare.
+const samplePrices=new Map(initial.groups.map(({id,estFare,savePct})=>[id,{estFare,savePct}]))
+const sessions=new Map()
+const city=s=>({bangalore:'bengaluru',delhi:'new delhi'}[s.trim().toLowerCase()]||s.trim().toLowerCase())
+function check(b,msg='Action unavailable. Check your details and current status.'){if(!b)throw Error(msg)}
+const count=g=>g.base+g.members.filter(m=>!m.closed).reduce((n,m)=>n+m.names.length,0)
+function processAction(d,p,key,res){
+ let who=sessions.get(key),a=p.action
+ const login=name=>{
+ key=id();sessions.set(key,name);who=name
+ res.setHeader('Set-Cookie','ft='+key+'; HttpOnly; SameSite=Strict; Path=/')
+ }
+ if(a==='login'){
+ check(p.emailCode==='123456'&&p.mobileCode==='654321','Enter both demo codes.')
+ check(/^\w[\w.-]{0,25}$/.test(p.alias),'Use a short fictional username.')
+ const name='demo-'+p.alias.toLowerCase()
+ d.users[name]??={name:p.name||p.alias,category:p.category,alerts:[],channels:'In-app'}
+ login(name)
+ }
+ if(a==='staff'){check(p.role==='Owner'||Object.hasOwn(d.staff,p.role)&&d.staff[p.role]!==null);login(p.role)}
+ if(a==='logout'){sessions.delete(key);who=null}
+ const u=d.users[who],owner=who==='Owner',can=r=>owner||!!d.staff[who]?.split(' ').includes(r)
+ const g=d.groups.find(x=>x.id===p.group),m=g?.members.find(x=>x.user===who&&!x.closed)
+ const notify=(x,msg)=>{let user=d.users[x.user];user.alerts.unshift(day(0)+' · '+g.id+' · '+msg+' · '+user.channels)}
+ const announce=msg=>g.members.filter(x=>!x.closed).forEach(x=>notify(x,msg))
+ function threshold(x){if(count(x)>=x.target&&!x.enquiry)x.enquiry='Automatic draft ready'}
+ if(a==='profile'){check(u);u.channels='In-app'+['Email','SMS','WhatsApp'].filter(c=>p[c]).map(c=>' + '+c).join('');u.name=p.name;u.category=p.category}
+ if(['auto','join','create','invite'].includes(a)){
+ check(u,'Sign in as a passenger first.')
+ const names=p.names.split(',').map(s=>s.trim())
+ check(names.every(s=>/^.{1,40} [0-9]{1,2}$/.test(s)),'Enter each fictional name followed by age, e.g. Tara 24, Dev 25.')
+ const valid=x=>x.stage==='Open'&&x.date>=day(0)&&count(x)+names.length<=x.cap&&!x.members.some(y=>y.user===who&&!y.closed)
+ let x=g
+ if(a==='invite')x=d.groups.find(y=>y.code&&y.code===p.code.trim())
+ if(a==='auto'||a==='create'){
+ check(city(p.from)&&city(p.to)&&city(p.from)!==city(p.to)&&p.date>=day(0)&&Number.isFinite(Date.parse(p.date))&&[0,1,2,3].includes(+p.flex))
+ x=a==='auto'&&d.groups.find(y=>valid(y)&&!y.code&&city(y.from)===city(p.from)&&city(y.to)===city(p.to)&&Math.abs(Date.parse(y.date)-Date.parse(p.date))<=Math.min(y.flex,+p.flex)*86400000&&['air','time'].every(k=>[p[k],'Any'].includes(y[k])||p[k]==='Any'))
+ if(!x){
+ x={id:'FT-'+id().slice(0,8),from:p.from,to:p.to,date:p.date,flex:+p.flex,time:p.time,air:p.air,base:0,target:d.target,cap:d.cap,members:[],quotes:[],stage:'Open',code:p.visibility==='Private'?id():null}
+ d.groups.unshift(x)
+ }}
+ check(x&&valid(x)&&(!x.code||a==='create'||a==='invite'||a==='auto'),'Check invitation, capacity, date or existing membership.')
+ x.members.push({user:who,names,votes:{},paid:0,status:'Joined'})
+ threshold(x);u.alerts.unshift('Joined '+x.id+' for free')
+ }
+ if(a==='settings'){
+ check(owner&&+p.target>=2&&+p.cap>=+p.target&&+p.cap<=999&&+p.deposit>0&&+p.deposit<100&&+p.fee>=0&&+p.fee<=10000)
+ for(let k of ['target','cap','fee','deposit'])d[k]=+p[k]
+ d.mode=p.mode
+ }
+ if(a==='rights'){check(owner&&Object.hasOwn(rights,p.role));d.staff[p.role]=p.disabled?null:p.permissions}
+ if(a==='airline'){check(can('airlines')&&p.name.trim());d.airlines.push(p.name)}
+ if(a==='enquire'){check(can('groups')&&g.stage==='Open');g.enquiry='Manual enquiry logged · '+p.note}
+ if(a==='fail'){check(can('groups')&&g.stage==='Open'&&count(g)<g.target);g.stage='Below target';announce(g.stage)}
+ if(a==='choice'){check(m&&g.stage==='Below target');m.choice=p.choice}
+ if(a==='extend'){check(can('groups')&&g.stage==='Below target');g.stage='Open';announce('Reopened')}
+ if(a==='quote'){
+ check(can('airlines')&&g.stage==='Open'&&+p.fare>=100&&+p.fare<=1000000&&d.airlines.includes(p.air))
+ g.quotes.push({air:p.air,fare:+p.fare,terms:p.terms,time:p.depart,bags:p.bags})
+ }
+ const q=g?.quotes[p.index]
+ if(a==='publish'){check(can('groups')&&g.quotes.length&&g.stage==='Open');g.stage='Voting';announce('Voting is open')}
+ if(a==='vote'){check(m&&g.stage==='Voting'&&q&&Object.hasOwn(m.names,p.person)&&p.person!=='length');m.votes[p.person]=p.index}
+ if(a==='select'){
+ check(owner&&g.stage==='Voting'&&q)
+ g.final=q;g.stage='Final offer'
+ for(const x of g.members.filter(y=>!y.closed)){
+ x.fare=q.fare*x.names.length;x.fee=Math.round(d.mode==='%'?x.fare*d.fee/100:d.fee*x.names.length)
+ x.total=x.fare+x.fee;x.deposit=Math.ceil(x.total*d.deposit/100);x.status='Review offer'
+ }
+ announce('Final offer ready')
+ }
+ const steps={accept:['Review offer','Accepted'],decline:['Review offer','Declined'],verify:['Accepted','Verified'],deposit:['Verified','Deposit paid'],balance:['Deposit paid','Paid']}
+ if(Object.hasOwn(steps,a)){
+ check(m&&m.status===steps[a][0]);m.status=steps[a][1]
+ if(a==='deposit')m.paid=m.deposit
+ if(a==='balance')m.paid=m.total
+ if(a==='decline')m.closed=true
+ notify(m,m.status)
+ }
+ if(a==='cancel'){check(m&&m.status!=='Cancellation requested');m.status='Cancellation requested';m.reason=p.reason;notify(m,m.status)}
+ const member=g?.members[+p.member]
+ if(a==='book'){check(can('booking')&&member.status==='Paid');member.ticket='DEMO-'+(p.reference||id().slice(0,8));member.status='Ticket issued';notify(member,member.status)}
+ if(a==='refund'){check(owner&&member.status==='Cancellation requested'&&+p.amount>=0&&+p.amount<=member.paid&&p.reason.trim());member.refund=+p.amount;member.decision=p.reason;member.closed=true;member.status='Cancelled';notify(member,'Cancelled · refund ₹'+p.amount)}
+ if(a==='ticket'){check(u);d.tickets.unshift({id:id(),user:who,channel:p.channel,messages:[p.message],status:'Open'})}
+ if(a==='reply'){let t=d.tickets.find(t=>t.id===p.ticket);check(t&&(can('support')||t.user===who));t.messages.push(who+' · '+p.message);t.status=can('support')?p.status:'Open';d.users[t.user].alerts.unshift('Support · '+t.status)}
+ if(a!=='read')d.logs.unshift([new Date().toISOString(),who,a,p.group,p.index,p.member].join(' '))
+ return {who,u,owner,staff:owner?d.staff:null,roles:Object.keys(d.staff).filter(k=>d.staff[k]!==null),rights:d.staff[who],users:can('passengers')?Object.keys(d.users):[],logs:owner?d.logs.slice(0,100):[],tickets:d.tickets.filter(t=>can('support')||t.user===who),airlines:d.airlines,settings:owner?[d.target,d.cap,d.fee,d.mode,d.deposit]:null,groups:d.groups.filter(x=>!x.code||x.members.some(y=>y.user===who)||can('groups')||can('booking')||can('status')||can('airlines')).map(x=>{
+ const mine=x.members.filter(y=>y.user===who)
+ return {...samplePrices.get(x.id),...x,count:count(x),code:mine.length?x.code:undefined,private:!!x.code,enquiry:can('groups')?x.enquiry:undefined,quotes:can('airlines')||can('groups')||mine.length&&x.stage!=='Open'?x.quotes:[],final:mine.length||owner?x.final:null,mine,members:owner?x.members:can('booking')||can('status')||can('groups')?x.members.map(y=>({user:y.user,status:y.status,choice:y.choice})):[]}
+ })}
+}
+
+const storageKey='ft-phone-1',tabKey='ft-demo-tab'
+let key, saved=JSON.stringify(initial),persistent=true
+try {saved=localStorage.getItem(storageKey)||saved} catch {persistent=false}
+try {
+  const who=sessionStorage.getItem(tabKey)
+  if(who && (who.startsWith('demo-') || who==='Owner'||Object.hasOwn(rights,who))){
+    key=id()
+    sessions.set(key,who)
+  }
+} catch {}
+return payload=>{
+  const d=JSON.parse(saved)
+  const result=processAction(d,payload,key,{setHeader(_,v){key=v.split(';')[0].slice(3)}})
+  if(payload.action!=='read'){
+    saved=JSON.stringify(d)
+    try{localStorage.setItem(storageKey,saved)}catch{persistent=false}
+    try{
+      if(result.who)sessionStorage.setItem(tabKey,result.who)
+      else sessionStorage.removeItem(tabKey)
+    }catch{}
+  }
+  result.temporary=!persistent
+  return result
+}
+})()
+
+let D,page='Explore',search={},timer,actions=[],quick='All',order='Soonest departure',pending='',waiting=false
+const main=document.querySelector('main'),e=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),money=n=>'₹'+n.toLocaleString('en-IN'),can=r=>D.owner||D.rights?.split(' ').includes(r)
+const symbols={
+ plane:'M21 3c-1-1-3-.3-4 1l-4 4-9-2-2 2 8 4-4 5-3-.4-1 1.4 4 1.8L8 23l1-1-.5-3 5-4 3.8 7 2-2-2-9 4-4c1-1 1-3-.3-4Z',
+ calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m3 0h1M7 17h2',
+ swap:'M3 8h17l-4-4M21 16H4l4 4',
+ from:'M2 21h20M2 9l4 6 14-6q3-2 0-3l-6 2-7-5-2 1 5 6-4 2Z',
+ to:'M2 21h20M4 4l-1 7 16 5q4 0 2-3l-6-2-3-8-2 1 1 6-5-1-1-5Z',
+ time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 6v6l4 2',
+ flex:'M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
+ check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6',
+ back:'M20 12H4m6-6-6 6 6 6'
+}
+const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="'+(k==='plane'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[k]+'"/></svg>'
+const sky=`<svg class="sky" aria-hidden="true" viewBox="0 0 610 330" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#92cfff"/><stop offset="1" stop-color="#78baf1" stop-opacity="0"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f4fcff"/><stop offset=".75" stop-color="#acc9ef"/><stop offset="1" stop-color="#5284c2"/></linearGradient>
+<linearGradient id="wing"><stop stop-color="#5688c7"/><stop offset="1" stop-color="#eefaff"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdda0"/><stop offset="1" stop-color="#ffe2ae" stop-opacity=".02"/></linearGradient>
+</defs>
+<circle cx="470" cy="128" r="102" fill="url(#sun)" opacity=".85"/>
+<g fill="none" stroke="#b5ddff" opacity=".24"><circle cx="470" cy="128" r="130"/><circle cx="470" cy="128" r="161"/><circle cx="470" cy="128" r="208"/></g>
+<path d="M45 310Q95 245 181 249Q205 197 279 213Q318 170 387 194Q432 145 505 157Q547 93 650 137V350H0" fill="url(#haze)" opacity=".44"/>
+<path d="M130 330Q180 263 292 261Q333 220 417 236Q486 181 534 211Q578 169 630 191V360" fill="url(#haze)" opacity=".67"/>
+<path d="M-5 97Q69 262 227 180" fill="none" stroke="#ffdc97" stroke-width="2.3" stroke-dasharray="7 8" stroke-linecap="round"/>
+<g transform="translate(354 137) rotate(-19)">
+<path d="M24-8 -58-90 -79-91 -38-9" fill="url(#wing)" stroke="#d9efff"/>
+<path d="M-107-4 -146-55 -129-55 -76-5" fill="#153e8c"/><path d="M-140-47h18l15 14h-22" fill="#ffcc62"/>
+<path d="M-131-3 -91-14Q-65-19 104-18Q129-18 141-7Q162 1 141 7Q121 15 92 15H-50Q-89 13-131-3" fill="url(#body)"/>
+<path d="M110-15 127-13 138-6 117-8Z" fill="#264473"/>
+<path d="M-78-6H101" stroke="#2f537e" stroke-width="3.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+<path d="M-121 1 -152 19 -133 21 -84 5" fill="url(#wing)"/>
+<path d="M-22 6 -100 90 -78 91 47 5" fill="url(#body)" stroke="#e4f5ff"/>
+<path d="M-98 90 -104 76 -96 78 -82 90" fill="#ffc154"/>
+<path d="M-21 30H8Q15 30 15 43Q12 52-15 46L-28 40Z" fill="#103b7e"/><ellipse cx="9" cy="40" rx="6" ry="10" fill="#082552" stroke="#c6dcfa" stroke-width="2"/>
+</g></svg>`
+const airports={BLR:'Bengaluru',DEL:'New Delhi',BOM:'Mumbai',GOI:'Goa',HYD:'Hyderabad',MAA:'Chennai',CCU:'Kolkata',COK:'Kochi',PNQ:'Pune',JAI:'Jaipur',AMD:'Ahmedabad',GAU:'Guwahati',VGA:'Vijayawada',VTZ:'Visakhapatnam',LHR:'London Heathrow',DXB:'Dubai'}
+function place(s){
+ const v=s.trim(),alias=({bangalore:'Bengaluru',delhi:'New Delhi'})[v.toLowerCase()]
+ return alias||airports[v.toUpperCase()]||Object.values(airports).find(x=>x.toLowerCase()===v.toLowerCase())||v
+}
+const airport=x=>Object.keys(airports).find(k=>airports[k]===place(x))
+const dateText=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Pick a date'
+const today=()=>new Date().toISOString().slice(0,10)
+function msg(t){toast.textContent=t;clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',4200)}
+async function send(action='read',data={},next=page){
+ if(waiting)return
+ waiting=true
+ main.classList?.add('busy')
+ main.setAttribute?.('aria-busy','true')
+ try{
+ const result=mobileDemo({...data,action})
+ if(result.error)throw Error(result.error)
+ D=result
+ if(action==='logout'){pending='';resetFilters()}
+ if(action==='login')pending=''
+ go(next,action==='read'?'replace':'push')
+ if(action!=='read')msg(({login:'Signed in',join:'You joined the group',logout:'Signed out',vote:'Vote saved',create:'Group created',auto:'Travel group ready',staff:'Demo desk opened'})[action]||'Saved')
+ }catch(err){
+ if(!D) main.innerHTML='<section><h1>Couldn’t load groups</h1><p>Check the connection and try again.</p><button onclick="send()">Retry</button></section>'
+ msg(err.message)
+ }finally{waiting=false;main.classList?.remove('busy');main.removeAttribute?.('aria-busy')}
+}
+const slug=n=>n.startsWith('groups/')?n:n.toLowerCase().replaceAll(' ','-')
+const href=n=>'#/'+(n==='Explore'?'':slug(n))
+function go(n,mode='push'){
+ const changed=n!==page
+ page=n
+ render()
+ if(typeof history!=='undefined'){
+ const hash=href(page)
+ if(location.hash!==hash)history[mode==='replace'?'replaceState':'pushState']({},'',hash)
+ document.title= (page==='Explore'?'Group fares':page)+' · FlyTogether'
+ }
+ if(changed){scrollTo(0,0);main.focus?.({preventScroll:true})}
+}
+function btn(t,f,c='',label=''){return '<button type="button" class="'+c+'" '+(label?'aria-label="'+e(label)+'" ':'')+'onclick="actions['+(actions.push(f)-1)+']()">'+e(t)+'</button>'}
+const nav=n=>'<a href="'+href(n)+'" class="'+(n==='Sign in'?'sign':'')+'" '+(page===n?'aria-current="page"':'')+'>'+e(n)+'</a>'
+const act=(t,a,p={},n=page)=>btn(t,()=>send(a,p,n),'primary')
+const field=(k,t,v='',type='text')=>'<label>'+t+'<input required name="'+k+'" type="'+type+'" value="'+e(v)+'"></label>'
+const options=(list,v)=>list.map(x=>'<option '+(v===x?'selected':'')+'>'+e(x)+'</option>').join('')
+function picker(attrs,items,value){
+ return '<span class="picker"><span aria-hidden="true">'+e(value)+'</span><select '+attrs+' oninput="syncPicker(this)" onchange="syncPicker(this)">'+items+'</select></span>'
+}
+function syncPicker(select){
+ select.previousElementSibling.textContent=select.selectedOptions[0]?.textContent||''
+}
+const sel=(k,t,list,v)=>'<label>'+t+picker('name="'+k+'"',options(list,v),list.includes(v)?v:list[0])+'</label>'
+function form(t,html,a,p={},n=page){
+ const i=actions.push(x=>typeof a==='function'?a(x):send(a,{...p,...x},n))-1
+ return '<form onsubmit="event.preventDefault();actions['+i+'](Object.fromEntries(new FormData(this)))">'+html+'<button class="primary">'+(t==='Find groups'?icon('search'):'')+e(t)+'</button></form>'
+}
+const party=()=>field('names','Fictional names and ages, comma separated','Tara 24')
+const card=(t,s)=>'<section><h2>'+e(t)+'</h2>'+s+'</section>'
+const route=g=>g.from+' → '+g.to
+const category=()=>sel('category','Category',['Individual','Student','Corporate','Family / Group'],D.u?.category)
+function resetFilters(){quick='All';order='Soonest departure';search={}}
+function home(){resetFilters();pending='';go('Explore');scrollTo(0,0)}
+function swapCities(b){const f=b.form.elements;[f.from.value,f.to.value]=[f.to.value,f.from.value];f.from.focus()}
+function find(x){
+ x.from=place(x.from);x.to=place(x.to)
+ if(!x.from||!x.to||x.from.toLowerCase()===x.to.toLowerCase())return msg('Choose two different cities.')
+ search=x;quick='All';results()
+}
+function results(){
+ const focus=document.activeElement
+ const restore=focus?.closest?.('.filters')?'[aria-pressed="true"]':focus?.closest?.('.sort')?'.sort select':'#count'
+ render()
+ document.querySelector(restore)?.focus?.({preventScroll:true})
+ document.querySelector('#results')?.scrollIntoView?.({block:'start'})
+}
+const cap=(k,t)=>'<span class="caption">'+icon(k)+t+'</span>'
+const timeWindows={Any:'Any time',Morning:'Morning (6 AM–12 PM)',Afternoon:'Afternoon (12–6 PM)',Evening:'Evening (6 PM–12 AM)'}
+const airlineColors={'IndiGo':'#1b3c88','Air India':'#b91c1c','Air India Express':'#ea580c','Akasa Air':'#7c3aed','SpiceJet':'#dc2626'}
+function closeAir(){
+ document.querySelectorAll?.('.airmenu').forEach(menu=>{
+  menu.hidden=true
+  const input=menu.previousElementSibling
+  input.setAttribute('aria-expanded','false')
+  input.removeAttribute('aria-activedescendant')
+ })
+}
+function airportMatches(query){
+ const q=query.trim().toLowerCase()
+ return Object.entries(airports).filter(([code,name])=>!q||code.toLowerCase().includes(q)||name.toLowerCase().includes(q)||place(q)===name).slice(0,8)
+}
+function openAir(input,all=false){
+ closeAir()
+ const menu=input.nextElementSibling
+ const list=airportMatches(all?'':input.value)
+ menu.innerHTML=list.map(([code,name])=>'<li role="option" aria-selected="false" id="'+input.id+'-'+code+'" data-code="'+code+'" onmousedown="event.preventDefault()" onclick="pickAir(this)"><span>'+e(name)+'</span><b>'+code+'</b></li>').join('')
+ menu.hidden=!list.length
+ menu.scrollTop=0
+ input.setAttribute('aria-expanded',String(!!list.length))
+}
+function pickAir(option){
+ const input=option.parentElement.previousElementSibling
+ input.value=airports[option.dataset.code]
+ input.focus()
+ closeAir()
+}
+function airportKey(event,input){
+ const menu=input.nextElementSibling
+ if(event.key==='Escape'){closeAir();return}
+ if(event.key==='Tab'){closeAir();return}
+ if(!['ArrowUp','ArrowDown','Enter'].includes(event.key))return
+ if(menu.hidden&&event.key!=='Enter')openAir(input,true)
+ const list=Array.from(menu.children)
+ if(menu.hidden||!list.length)return
+ const old=list.findIndex(item=>item.getAttribute('aria-selected')==='true')
+ if(event.key==='Enter'){
+  if(old>=0){event.preventDefault();pickAir(list[old])}
+  return
+ }
+ event.preventDefault()
+ const next=event.key==='ArrowDown'?(old+1)%list.length:(old<=0?list.length-1:old-1)
+ list.forEach((item,i)=>item.setAttribute('aria-selected',String(i===next)))
+ input.setAttribute('aria-activedescendant',list[next].id)
+ list[next].scrollIntoView({block:'nearest'})
+}
+function cityBox(k,t,v){
+ return '<div class="'+(k==='from'?'origin':'destination')+'"><label style="min-width:0" for="'+k+'">'+cap(k,t)+'</label><input role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="'+k+'-air" id="'+k+'" autocomplete="off" name="'+k+'" required value="'+e(v)+'" onfocus="openAir(this,true)" onclick="if(this.nextElementSibling.hidden)openAir(this,true)" oninput="openAir(this)" onkeydown="airportKey(event,this)"><ul id="'+k+'-air" class="airmenu" role="listbox" aria-label="'+t+' airports" hidden></ul></div>'
+}
+function timeField(value){
+ const opts=Object.entries(timeWindows).map(([k,label])=>'<option value="'+k+'" '+((value||'Any')===k?'selected':'')+'>'+label+'</option>').join('')
+ return '<label>'+cap('time','Time')+picker('name="time"',opts,timeWindows[value]||'Any time')+'</label>'
+}
+function finder(){
+ const s=search,d=s.date||D.groups.filter(g=>!g.private&&g.stage==='Open'&&g.date>=today()).map(g=>g.date).sort()[0]||today()
+ const swap='<button type="button" class="swap" aria-label="Swap origin and destination" onclick="swapCities(this)">'+icon('swap')+'</button>'
+ const date='<label>'+'<span class="caption">Departure</span><span class="day">'+icon('calendar')+'<span>'+dateText(d)+'</span><input type="date" name="date" value="'+e(d)+'" min="'+today()+'" required onchange="this.previousElementSibling.textContent=dateText(this.value)" onclick="if(this.showPicker)try{this.showPicker()}catch{}"></span></label>'
+ const flexLabels=['Exact','±1 day','±2 days','±3 days']
+ const flexOptions=flexLabels.map((text,n)=>'<option value="'+n+'" '+(+s.flex===n?'selected':'')+'>'+text+'</option>').join('')
+ const flex='<label>'+cap('flex','Flexibility')+picker('name="flex"',flexOptions,flexLabels[+s.flex]||'Exact')+'</label>'
+ return '<section class="search" aria-label="Find travel groups">'+form('Find groups',
+ cityBox('from','From',s.from||'Bengaluru')+'<div style="position:relative">'+swap+cityBox('to','To',s.to||'New Delhi')+'</div>'+date+flex+
+ timeField(s.time)+sel('air',cap('plane','Airline'),['Any',...D.airlines],s.air),find)+'</section>'
+}
+function publicGroups(){
+ const s=search
+ return D.groups.filter(g=>!g.private&&g.stage==='Open'&&g.date>=today()&&g.count<g.cap&&
+ (!s.from||place(s.from).toLowerCase()===place(g.from).toLowerCase()&&place(s.to).toLowerCase()===place(g.to).toLowerCase()&&Math.abs(Date.parse(g.date)-Date.parse(s.date))<=Math.min(g.flex,+s.flex)*86400000&&['time','air'].every(k=>s[k]==='Any'||g[k]==='Any'||s[k]===g[k]))&&
+ (quick==='All'||(quick==='Target met'?g.count>=g.target:Date.parse(g.date)-Date.parse(today())<=14*86400000)))
+ .sort((a,b)=>order==='Most joined'?b.count-a.count:order==='Seats left'?(b.cap-b.count)-(a.cap-a.count):a.date.localeCompare(b.date))
+}
+function endpoint(s){
+ const code=airport(s)
+ return '<span><b class="'+(code?'':'city')+'">'+e(code||s)+'</b>'+(code?'<small>'+e(s)+'</small>':'')+'</span>'
+}
+function flight(g,detail=false){
+ const left=g.cap-g.count,met=g.count>=g.target,active=g.mine.some(m=>!m.closed)
+ const badge=left<=0?['full','Full']:left<=Math.ceil(.15*g.cap)?['soon','Almost full']:met?['met','Target met']:['','Open']
+ const tag=detail?'h1':'h3'
+ let cta=active?btn('My groups',()=>go('My groups'),'','My groups for '+g.id):btn('View group',()=>go('groups/'+g.id),'','View '+g.id+' '+g.from+' to '+g.to)
+ if(detail&&!active)cta=left<1||g.stage!=='Open'||g.date<today()?'<p>Joining has closed for this group.</p>':D.u?form('Join free',party(),'join',{group:g.id},'My groups'):btn('Sign in to join',()=>signin('groups/'+g.id),'primary')
+ const airDot=Object.hasOwn(airlineColors,g.air)?'<i class="airdot" style="background:'+airlineColors[g.air]+'"></i>':icon('plane')
+ const costHtml=g.estFare?'<span class="cost">Est. '+money(g.estFare)+(g.savePct?'<span class="save">Save ~'+g.savePct+'%</span>':'')+'</span>':'<span class="cost">Fare pending quote</span>'
+ return '<article class="flight"><div class="spread"><span class="id">'+e(g.id)+'</span><span class="badge '+badge[0]+'">'+badge[1]+'</span></div>'+
+ '<'+tag+' class="route" aria-label="'+e(g.from+' to '+g.to)+'">'+endpoint(g.from)+'<span class="track">'+icon('plane')+'</span>'+endpoint(g.to)+'</'+tag+'>'+
+ '<time datetime="'+e(g.date)+'">'+icon('calendar')+dateText(g.date)+' <small>'+(g.flex?'±'+g.flex+' day'+(g.flex===1?'':'s'):'Exact date')+'</small></time>'+
+ '<div class="meta"><span class="chip">'+icon('time')+e(timeWindows[g.time]||g.time)+'</span><span class="chip">'+airDot+e(g.air==='Any'?'Any airline':g.air)+'</span></div>'+
+ '<div class="seats"><div class="spread"><strong>'+g.count+' joined</strong><span>'+left+' of '+g.cap+' seats left</span></div>'+
+ '<div class="meter" aria-hidden="true"><i class="'+(met?'done':'')+'" style="width:'+Math.min(100,100*g.count/g.cap)+'%"></i></div>'+
+ '<small>'+(met?'Target of '+g.target+' reached':(g.target-g.count)+' more to reach target of '+g.target)+'</small></div>'+
+ '<div class="spread">'+costHtml+cta+'</div></article>'
+}
+function support(){return (D.u?card('Contact support',form('Send sample',sel('channel','Channel',['Live chat','WhatsApp','Email','Contact form'])+field('message','Message'),'ticket')):'')+D.tickets.map(t=>card(t.channel+' · '+t.status,t.messages.map(e).join('<br>')+form('Reply',field('message','Reply')+(D.u?'':sel('status','Status',['Open','Escalated','Resolved'])),'reply',{ticket:t.id}))).join('')}
+const quote=q=>e(q.air+' · '+q.time+' · '+q.bags+' · '+q.terms)+' <b>'+money(q.fare)+'/seat</b>'
+function passenger(){
+ const u=D.u
+ if(page==='Support')return support()
+ if(page==='Notifications')return card('Simulated deliveries',u.alerts.map(e).join('<hr>'))
+ if(page==='Profile')return card(D.who+' · '+D.who+'@example.test',form('Update',field('name','Display name',u.name)+category()+['Email','SMS','WhatsApp'].map(c=>'<label><input type=checkbox name="'+c+'" '+(u.channels.includes(c)?'checked':'')+'>'+c+'</label>').join(''),'profile'))
+ return D.groups.map(g=>g.mine.map(m=>{
+ let p={group:g.id},s=m.status
+ if(page==='Voting'&&g.stage!=='Voting'||page==='Payments'&&!m.total||page==='Bookings'&&!m.ticket)return ''
+ let h=e(dateText(g.date)+' · '+g.stage+' · '+s+' · '+m.names.join(', '))+'<p>'+g.count+' travellers · target '+g.target+'</p>'
+ if(g.code)h+='Invite code '+e(g.code)
+ if(g.stage==='Below target')h+=form('Save choice',sel('choice','Preference',['Extend','Alternative fare','Applicable refund'],m.choice),'choice',p)
+ if(g.stage==='Voting'&&!m.closed)h+=g.quotes.map((q,i)=>'<hr>'+quote(q)+'<br>'+m.names.map((name,j)=>act((m.votes[j]==i?'✓ ':'Vote for ')+name,'vote',{...p,index:i,person:j})).join(' ')).join('')
+ if(m.total)h+='<hr>'+quote(g.final)+'<p>Fare '+money(m.fare)+' + service '+money(m.fee)+' = '+money(m.total)+' · Paid '+money(m.paid)+' · Deposit '+money(m.deposit)+'</p>'
+ if(s==='Review offer')h+=act('Accept itinerary & fare','accept',p)+' '+act('Decline','decline',p)
+ if(s==='Accepted')h+=act('Verify fictional identity','verify',p)
+ if(s==='Verified')h+=act('Simulate deposit '+money(m.deposit),'deposit',p)
+ if(s==='Deposit paid')h+=act('Pay mock balance '+money(m.total-m.paid),'balance',p)
+ if(m.ticket)h+='<hr>Sample ticket · '+e(m.ticket)+' '+btn('Print record',()=>print())
+ if(m.decision)h+='<p>Refund '+money(m.refund)+' · '+e(m.decision)+'</p>'
+ if(!m.closed&&s!=='Cancellation requested')h+='<details><summary>Cancel trip</summary>'+form('Request cancellation',field('reason','Reason'),'cancel',p)+'</details>'
+ return card(route(g)+' · '+g.id,h)
+ }).join('')).join('')||card('Nothing here yet',nav('Explore'))
+}
+function desk(){
+ const all=D.groups.flatMap(g=>g.members),sum=k=>all.reduce((n,m)=>n+(m[k]||0),0)
+ if(page==='Overview')return card('Operations',D.groups.length+' groups · '+D.tickets.length+' visible support cases')+(D.owner?card('Activity history',D.logs.map(e).join('<br>')):'')
+ if(page==='Support')return support()
+ if(page==='Passengers')return card('Registered passengers',D.users.map(e).join('<br>'))
+ if(page==='Revenue')return card('INR · simulated ledger','Receipts '+money(sum('paid'))+' · Refunds '+money(sum('refund'))+' · Net cash '+money(sum('paid')-sum('refund'))+'<p>Issued ticket service fees before reversals '+money(all.filter(m=>m.ticket).reduce((n,m)=>n+m.fee,0))+' · Estimated airline payouts before adjustments '+money(all.filter(m=>m.ticket).reduce((n,m)=>n+m.fare,0))+'</p>'+btn('Print report',()=>print()))
+ if(page==='Settings'){let [t,c,f,m,d]=D.settings;return card('New groups and future offers',form('Save',field('target','Target',t,'number')+field('cap','Capacity',c,'number')+field('fee','Service fee',f,'number')+sel('mode','Unit',['%','INR per seat'],m)+field('deposit','Deposit %',d,'number'),'settings'))}
+ if(page==='Staff')return card('Access by demo account','Permissions · groups airlines support booking passengers status'+Object.entries(D.staff).map(([role,r])=>form('Save '+role,field('permissions','Permissions',r||'none')+'<label><input type=checkbox name=disabled '+(r===null?'checked':'')+'>Disabled</label>','rights',{role})).join(''))
+ if(page==='Airlines')return card('Airline directory',D.airlines.map(e).join(' · ')+form('Add airline',field('name','Name'),'airline'))
+ return D.groups.map(g=>{
+ const p={group:g.id}
+ let h=e(dateText(g.date)+' · '+g.stage+' · '+g.count+'/'+g.target+' · cap '+g.cap+' · '+(g.enquiry||''))
+ if(page==='Groups'){
+ if(g.stage==='Open')h+=form('Log enquiry',field('note','Airline contact note'),'enquire',p)+(g.count<g.target?act('Mark below target','fail',p):'')+(g.quotes.length?act('Close joining & publish vote','publish',p):'')
+ if(g.stage==='Below target')h+=act('Extend & reopen','extend',p)
+ h+=g.members.map(m=>'<p>'+e(m.user+' · '+(m.choice||m.status))+'</p>').join('')
+ }
+ if(page==='Negotiations'||page==='Results'){
+ h+=g.quotes.map((q,i)=>'<hr>'+quote(q)+(D.owner?' · '+g.members.flatMap(m=>Object.values(m.votes)).filter(v=>v==i).length+' votes ':'')+(D.owner&&g.stage==='Voting'?act('Select final offer','select',{...p,index:i}):'')).join('')
+ if(page==='Negotiations'&&g.stage==='Open')h+=form('Add quote',sel('air','Airline',D.airlines)+field('fare','Fare ₹',4600,'number')+field('depart','Departure','09:15','time')+field('bags','Baggage','15 kg')+field('terms','Terms','Changes subject to approval'),'quote',p)
+ }
+ if(['Bookings','Refunds','Status'].includes(page))h+=g.members.map((m,member)=>'<hr>'+e(m.user+' · '+m.status)+(D.owner?' · Paid '+money(m.paid)+' '+e(m.reason)+' '+e(m.decision)+' '+money(m.refund||0):'')+(page==='Bookings'&&m.status==='Paid'?act('Mock API ticket','book',{...p,member})+form('Issue manually',field('reference','Fictional reference'),'book',{...p,member}):'')+(page==='Refunds'&&m.status==='Cancellation requested'?form('Resolve',field('amount','Refund ₹',m.paid,'number')+field('reason','Decision reason'),'refund',{...p,member}):'')).join('')
+ return card(route(g)+' · '+g.id,h)
+ }).join('')
+}
+function steps(title="How it works"){return '<section class="steps"><h2>'+title+'</h2><ol>'+[
+ ['Join for free','Find people flying your route or start a group of your own.'],
+ ['Compare offers','Review departure times, baggage and fares. Vote for your preferred offer.'],
+ ['Decide before you pay','Accept the final itinerary, verify your details, then pay a deposit and the balance.']
+].map(([t,p],i)=>'<li><strong>'+(i+1)+'</strong><div><h3>'+t+'</h3><small>'+p+'</small></div></li>').join('')+'</ol></section>'}
+function signin(target){pending=target;go('Sign in')}
+function startGroup(){D.u?go('Start a group'):signin('Start a group')}
+function explore(){
+ const s=search,groups=publicGroups(),n=groups.length
+ const title=s.from||quick!=='All'?n+' matching group'+(n===1?'':'s'):'Explore open groups'
+ const reset=()=>{resetFilters();results()}
+ const heading='<div class="topline"><h2 aria-live="polite" tabindex="-1" id="count">'+title+'</h2><div class="actions">'+(s.from?btn('Clear search',reset,'linkbtn'):'')+(n?btn('Start a group',startGroup):'')+'</div></div>'
+ const chips=['All','Target met','Next 14 days'].map(k=>btn(k,()=>{quick=k;results()}).replace('<button','<button aria-pressed="'+(k===quick)+'"')).join('')
+ const sort='<label class="sort" onchange="order=event.target.value;results()">Sort by'+picker('name="sort"',options(['Soonest departure','Most joined','Seats left'],order),order)+'</label>'
+ const noMatch='<section class="empty">'+icon('search')+'<h3>No open groups'+(s.from?' for '+e(route(s)):'')+' match these filters</h3><p>Try a nearby date, choose any airline or start a new group for free.</p><div class="actions">'+btn('Reset filters',reset)+btn('Start this group',startGroup,'primary')+'</div></section>'
+ return '<div class="hero">'+sky+'<h1>Fly together.<br><em>Save together.</em></h1><p>Join travellers on your route for a group fare.<br>Compare offers before you pay.</p></div>'+finder()+
+ '<div class="assurance">'+['Free to join','No automatic booking','You approve the final fare'].map(t=>'<span>'+icon('check')+t+'</span>').join('')+'</div>'+
+ '<div id="results">'+heading+(groups.some(g=>g.estFare)?'<p class="sample-note">Fares and savings are sample estimates per traveller. Final prices depend on the airline quote.</p>':'')+(n?'<div class="subnav"><div class="filters">'+chips+'</div>'+sort+'</div>':'')+
+ (n?'<div class="grid">'+groups.map(g=>flight(g)).join('')+'</div>':noMatch)+'</div>'+
+ (D.u?card('Have an invitation?',form('Join private group',field('code','Invitation code')+party(),'invite',{},'My groups')):'')+steps()
+}
+const back=()=>'<a class="back" href="#/">'+icon('back')+'Back to Explore</a>'
+function newGroup(){
+ const start=search.from?search:{}
+ return '<div class="narrow">'+back()+'<h1>Start a group</h1><section><p>Choose automatic matching to join a compatible public group when possible. A private group always starts with a new invite code.</p>'+
+ form('Continue for free',cityBox('from','From',start.from||'')+cityBox('to','To',start.to||'')+field('date','Departure',start.date,'date')+sel('flex','Flexibility in days',['0','1','2','3'],start.flex)+timeField(start.time)+sel('air','Airline',['Any',...D.airlines],start.air)+sel('mode','Matching',['Auto-match or create','Create new'],search.from?'Create new':'Auto-match or create')+sel('visibility','Visibility',['Public','Private'])+party(),x=>send(x.mode==='Create new'||x.visibility==='Private'?'create':'auto',{...x,from:place(x.from),to:place(x.to)},'My groups'))+'</section></div>'
+}
+function fillDemo(){
+ const f=document.querySelector('main form').elements
+ for(const [key,v] of Object.entries({alias:'tara',name:'Tara Sen',category:'Student',emailCode:'123456',mobileCode:'654321'}))f[key].value=v
+ syncPicker(f.category)
+ msg('Demo passenger filled. Select Verify & continue.')
+}
+function loginPage(){
+ const input=(k,t,h,code=false)=>'<label>'+t+'<input required name="'+k+'" placeholder="'+h+'" '+(code?'maxlength="6" inputmode="numeric"':'autocapitalize="none"')+'></label>'
+ return '<div class="narrow">'+back()+'<h1>Passenger sign in</h1><p class="intro">Use a fictional alias to register or reopen a demo trip. Both codes are simulated.</p><section>'+btn('Fill demo passenger',fillDemo)+
+ form('Verify & continue',input('alias','Alias','e.g. tara')+input('name','Fictional full name','e.g. Tara Sen')+category()+input('emailCode','Email code · 123456','6 digits',true)+input('mobileCode','Mobile code · 654321','6 digits',true),'login',{},pending||'Explore')+'</section></div>'
+}
+function demoPage(){
+ const copy={Owner:'Super Admin with all permissions, financial reports and settings.',Manager:'Oversee passengers, groups, bookings and support.',Finance:'Check booking and payment status.',Support:'Reply to questions and resolve support tickets.',Coordinator:'Manage groups and enter airline quotations.',Custom:'Try the permissions assigned by the Owner.'}
+ return back()+'<h1>Demo desk</h1><p class="intro">Choose a sample role. The Owner can change these default permissions.</p><div class="grid">'+['Owner',...D.roles].map(role=>btn(role,()=>send('staff',{role},'Overview'),'role').replace('</button>','<small>'+e(copy[role])+'</small></button>')).join('')+'</div>'
+}
+function help(){
+ return '<div class="narrow">'+back()+'<h1>'+e(page)+'</h1>'+(page==='How it works'?steps('From joining to booking'):'')+
+ (page==='Demo terms'?card('Practice bookings only','Use fictional details. No money is collected, no tickets are valid for travel and no external messages are sent. Offers and discounts are never guaranteed. Demo roles have shortcuts. Do not enter personal or payment details.'):
+ '<section><h2>Common questions</h2>'+
+ [['What does target met mean?','The group has enough people to start a fare enquiry. More people can join until capacity or closure. Reaching the target does not guarantee a fare.'],
+ ['How do I join a private group?','Sign in, then enter your code under Have an invitation? below the group list.'],
+ ['When can I cancel?','Open My groups and choose Cancel trip. The Owner reviews the request and records the simulated refund and reason.'],
+ ['How can I ask for help?','Sign in as a passenger and open Support to start a simulated conversation.']].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</section>')+'</div>'
+}
+function pagesFor(){
+ return D.u?['Explore','My groups','Voting','Bookings','Payments','Notifications','Profile','Support']:!D.who?['Explore','How it works','Sign in']:['Overview',...Object.entries({Passengers:'passengers',Groups:'groups',Airlines:'airlines',Negotiations:'airlines',Results:'owner',Bookings:'booking',Status:'status',Refunds:'owner',Revenue:'owner',Support:'support',Staff:'owner',Settings:'owner'}).filter(([k,r])=>r==='owner'?D.owner:can(r)).map(([k])=>k)]
+}
+function render(){
+ actions=[]
+ const pages=pagesFor(),info=['How it works','Help','Demo terms'],staff=D.who&&!D.u
+ const detail=page.startsWith('groups/')&&D.groups.find(g=>!g.private&&'groups/'+g.id===page)
+ if(!pages.includes(page)&&!info.includes(page)&&!(detail&&!staff)&&!(page==='Start a group'&&D.u)&&!(page==='Demo desk'&&!D.who))page=pages[0]
+ const brand='<a class="brand" href="'+(staff?'#/overview':'#/')+'" onclick="event.preventDefault();home()" aria-label="FlyTogether home">'+icon('plane')+'Fly<span>Together</span></a>'
+ document.querySelector('aside').innerHTML='<div class="banner"><span>'+(D.temporary?'Demo only · Changes last until reload':'Demo only · No real payments or tickets')+'</span>'+(!D.who?nav('Demo desk'):'')+'</div>'
+ document.querySelector('header').innerHTML=brand+'<nav aria-label="Main" class="'+(D.who?'multi':'guest')+'">'+pages.map(nav).join('')+'</nav>'+(D.who?'<div class="row"><small>'+e(D.who)+'</small>'+act('Sign out','logout',{},'Explore')+'</div>':'')
+ document.querySelector('footer').innerHTML='<div class="wrap"><div>'+brand+'<p>Fly together. Save together.</p><small>Fictional details only. '+(typeof mobileDemo==='function'?'Saved in this browser.':'Saved on this computer.')+'</small></div><div>'+[staff?'Overview':'Explore',...info].map(nav).join('')+'</div></div>'
+ main.innerHTML=page==='Explore'?explore():page==='Sign in'?loginPage():page==='Demo desk'?demoPage():page==='Start a group'?newGroup():info.includes(page)?help():detail?'<div class="narrow">'+back()+flight(detail,true)+'<section><h2>Before joining</h2>Fares and savings shown are examples only. Joining is free. The group can request a fare once the target is reached. You decide whether to accept the exact offer.</section></div>':'<h1>'+e(page)+'</h1>'+(D.u?passenger():desk())
+}
+function fromURL(){
+ const path=location.hash.slice(2)
+ if(/^groups\/FT-[a-z0-9-]+$/i.test(path))return path
+ return ['Explore','Sign in','Demo desk','Help','How it works','Demo terms','Start a group','My groups','Voting','Bookings','Payments','Notifications','Profile','Support','Overview','Passengers','Groups','Airlines','Negotiations','Results','Status','Refunds','Revenue','Staff','Settings'].find(n=>slug(n)===path)||'Explore'
+}
+if(typeof window!=='undefined'){
+ page=fromURL()
+ window.addEventListener('hashchange',()=>{if(D){pending='';go(fromURL(),'replace')}})
+ document.addEventListener?.('click',ev=>{if(!ev.target?.closest?.('.origin,.destination'))closeAir()})
+ document.addEventListener?.('focusin',ev=>{if(!ev.target?.closest?.('.origin,.destination'))closeAir()})
+}
+send()
+</script></body></html>

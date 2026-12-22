@@ -1,0 +1,11 @@
+{
+  "name": "flytogether",
+  "private": true,
+  "version": "0.1.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build-mobile.mjs",
+    "test": "node test.mjs && node test-mobile.mjs && node test-ux.mjs"
+  }
+}
