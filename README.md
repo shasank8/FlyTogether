@@ -1,10 +1,14 @@
+<img src="docs/images/banner.svg" width="100%" alt="FlyTogether — Fly together. Save together.">
+
 # FlyTogether
 
-**Fly together. Save together.** FlyTogether helps people travelling the same route on compatible dates form a group and request a fare together.
+FlyTogether helps people travelling the same route on compatible dates form a group and request a fare together.
 
 [Try the public FlyTogether demo](https://flytogether-mobile-ft1048.indigoray8192.chatgpt.site) on your phone or laptop. No installation or local server required.
 
 For the latest version, [run the demo locally](#run-the-demo-locally).
+
+[Website screenshots](#website-screenshots) · [Logo](docs/images/logo.svg) · [Banner](docs/images/banner.svg)
 
 ## Problem statement
 
@@ -21,6 +25,22 @@ For solo travellers, students and small families, finding enough people is only 
 
 **Prototype status**
 The demo simulates airline quotes, verification, payments and tickets. The fares and savings shown are examples. No real bookings or charges are made.
+
+## Website screenshots
+
+These screenshots show the local demo with fictional fares and availability.
+
+### Search for a trip
+
+Choose a route, departure date and preferred time or airline.
+
+![FlyTogether homepage with Mumbai and New Delhi selected](docs/images/search.png)
+
+### Compare open groups
+
+Check estimated fares, remaining seats and whether each group has reached its negotiation target.
+
+![Group cards showing sample fares and savings for Bengaluru to Delhi, Mumbai to Goa and Hyderabad to Mumbai](docs/images/groups.png)
 
 ## Run the demo locally
 
