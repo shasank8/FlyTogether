@@ -26,6 +26,31 @@ For solo travellers, students and small families, finding enough people is only 
 **Prototype status**
 The demo simulates airline quotes, verification, payments and tickets. The fares and savings shown are examples. No real bookings or charges are made.
 
+## My role
+
+I came up with FlyTogether and defined how strangers travelling the same route could request a group fare together. I chose to keep joining free, let people vote on offers and give each passenger the final say before any payment. I also reviewed the demo and requested improvements to the search controls, group cards and mobile layout. I used AI coding tools to implement and test the prototype.
+
+## Technical choices
+
+| Decision | Rationale and trade-offs |
+| --- | --- |
+| HTML, CSS and JavaScript | The interface can run as a standalone file or connect to the local server. Both versions use the same interface and booking rules. |
+| Node.js 24 and SQLite | The local demo can save trips across restarts without a separate database service. Storing the demo state as one JSON record keeps setup simple but limits concurrent use. |
+| Rule-based matching | A group must have the right direction, compatible travel preferences and enough seats for the whole party. If no public group fits, automatic matching creates one. |
+| Browser storage for the public demo | Visitors can try both passenger and staff roles without changing another visitor’s trips. Data stays in that browser and does not sync between devices. |
+
+## Test coverage
+
+Run `npm test` with Node.js 24 and npm. The three suites use built-in Node.js modules.
+
+| Suite | What it checks |
+| --- | --- |
+| [Booking API](test.mjs) | Exercises joining, voting, accepting an offer, paying in two stages, ticketing, cancellation and a partial refund. Checks that duplicate joins, early deposits, passenger overrides and excessive refunds are rejected. |
+| [Standalone demo](test-mobile.mjs) | Checks passenger sign-in, group joining, restoring saved trips after reload and the staff quotation screen. |
+| [Search and navigation](test-ux.mjs) | Checks airport suggestions, sorting, empty results, group details, fare examples and returning to a group after sign-in. |
+
+The interface tests simulate browser behaviour in memory. They do not measure visual alignment, physical phone interactions or live provider integrations.
+
 ## Website screenshots
 
 These screenshots show the local demo with fictional fares and availability.
