@@ -36,4 +36,7 @@ let html=readFileSync('web.html','utf8')
  .replace('<script>',()=>'<script>'+demo)
  .replace(/const result=await .*?\.json\(\)/,'const result=mobileDemo({...data,action})')
 if(html.includes('fetch(')||!html.includes('const result=mobileDemo('))throw Error('Unexpected server dependency')
+const inline=(file,type)=>'data:'+type+';base64,'+readFileSync('assets/'+file).toString('base64')
+const files={cloudFile:inline('clouds.jpg','image/jpeg'),nightFile:inline('night.jpg','image/jpeg'),threeFile:inline('three.min.js','text/javascript'),sceneFile:inline('flight.js','text/javascript'),earthFile:inline('earth.jpg','image/jpeg')}
+html=html.replace('<script>',()=>'<script>if(typeof window!=="undefined") Object.assign(window,'+JSON.stringify(files)+');')
 writeFileSync('FlyTogether-Mobile.html',html)

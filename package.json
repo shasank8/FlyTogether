@@ -6,6 +6,6 @@
   "scripts": {
     "start": "node server.mjs",
     "build": "node build-mobile.mjs",
-    "test": "node test.mjs && node test-mobile.mjs && node test-ux.mjs"
+    "test": "node test.mjs && node test-mobile.mjs && node test-ux.mjs && node test-flight.mjs"
   }
 }

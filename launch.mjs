@@ -1,7 +1,9 @@
 import { execFile } from 'node:child_process'
 import { once } from 'node:events'
 
-const url = 'http://127.0.0.1:4317/'
+const port = Number(process.env.FT_PORT || 4317)
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('Invalid local port')
+const url = 'http://127.0.0.1:' + port + '/'
 async function checkSite() {
   const page = await fetch(url, { signal: AbortSignal.timeout(3500) })
   if (!page.ok || !(await page.text()).includes('<title>FlyTogether')) {

@@ -2,7 +2,7 @@ import http from 'node:http'
 import {DatabaseSync} from 'node:sqlite'
 import {readFileSync} from 'node:fs'
 import {randomUUID as id} from 'node:crypto'
-const port=process.env.FT_DB===':memory:'?4318:4317;const db=new DatabaseSync(process.env.FT_DB||'demo.sqlite')
+const port=process.env.FT_DB===':memory:'?4318:Number(process.env.FT_PORT||4317);const db=new DatabaseSync(process.env.FT_DB||'demo.sqlite')
 db.exec('CREATE TABLE IF NOT EXISTS state(id INTEGER PRIMARY KEY,data TEXT)')
 const day=n=>new Date(Date.now()+n*86400000).toISOString().slice(0,10)
 const rights={Manager:'groups airlines support booking passengers',Support:'support',Finance:'status',Coordinator:'airlines groups',Custom:''}
@@ -106,8 +106,12 @@ export const server = http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store')
  try{
  check(req.headers.host==='127.0.0.1:'+port)
+ if(['/assets/flight.js','/assets/three.min.js','/assets/earth.jpg','/assets/clouds.jpg','/assets/night.jpg'].includes(req.url)){
+  res.setHeader('Content-Type',req.url.endsWith('.jpg')?'image/jpeg':'text/javascript; charset=utf-8')
+  return res.end(readFileSync(req.url.slice(1)))
+ }
  if(req.url==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(readFileSync('web.html'))}
- check(req.method==='POST'&&req.headers['content-type']==='application/json'&&(!req.headers.origin||req.headers.origin==='http://127.0.0.1:4317'))
+ check(req.method==='POST'&&req.headers['content-type']==='application/json'&&(!req.headers.origin||req.headers.origin==='http://127.0.0.1:'+port))
  let body='';req.setEncoding('utf8');for await(const chunk of req){body+=chunk;check(body.length<20000)}
  let d=JSON.parse(db.prepare('SELECT data FROM state').get()?.data||JSON.stringify(initial))
  let p=JSON.parse(body),data=processAction(d,p,req.headers.cookie?.match(/ft=([^;]+)/)?.[1],res)

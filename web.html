@@ -154,7 +154,94 @@ section form button{height:auto;min-height:46px;padding-block:8px}
 .airmenu li span{overflow-wrap:anywhere}
 .sample-note{font-size:14px;color:var(--muted);margin:0 0 16px}
 @media(max-width:630px){.flight .cost{min-width:104px}}
+/* Flight deck */
+:root{color-scheme:dark;--blue:#d6b77a;--navy:#f5f4f0;--line:#324054;--muted:#b1bcca;--shadow:none}
+body{background:#080a0f;color:#f5f4f0;font-family:Manrope,"Segoe UI",sans-serif}
+.head,footer,aside{background:#080a0f;border-color:#283040;color:#a8b2c1}
+.banner{font:12px/1.5 monospace;padding:4px;text-transform:uppercase;letter-spacing:.09em}
+.brand{color:white;font-size:19px;letter-spacing:-.04em}.brand svg{color:#d6b77a;background:none;margin:0 4px 0 0}
+nav a.sign,nav a[aria-current],nav a:hover,.filters button[aria-pressed=true],.filters button:hover{background:#182439;border-color:#34425a;color:#f5f4f0}
+nav a,.filters button,.linkbtn,.back{color:#ced8e8}
+main{padding-top:32px}main>h1,.narrow h1,.deckhead h1,.copy h1,.welcome h1,.steps h2{font:400 clamp(36px,5vw,68px)/1.03 Georgia,serif;letter-spacing:-.045em}
+button,input,select,.picker,.day,.role,.airmenu,.airmenu li{background:#101827;color:#f5f4f0;border-color:#344258;border-radius:5px}
+button:hover,.role:hover,.airmenu li:hover,.airmenu li[aria-selected=true]{background:#243551;color:white;border-color:#7992b5}
+button.primary,button.primary:hover,.launch{background:#d6b77a;color:#080a0f;border-color:#d6b77a}
+button.primary:hover,.launch:hover{background:#f0d9a5;color:#090c14}
+section,article,.panel,.search{background:#101622;border-color:#2a3446;border-radius:10px}
+.flight{background:linear-gradient(130deg,#162238,#0d131e);border-radius:10px}
+.flight:hover{border-color:#d6b77a}
+.flight time svg,.caption svg,.day svg,.track,.chip,.id,.flight .cost,.airmenu b,.assurance svg{color:#d6b77a}
+.caption,.assurance,.sample-note,.intro{color:#b9c5d5}
+.picker:after{border-color:#c4cede}
+.flight .cost{font-size:17px}.flight .save,.badge.met{background:#103c36;color:#9bf4cb}
+.badge,.steps strong,#results .flight .meta .chip,.airmenu b,.chip{background:#1b2b41;color:#a9d5ff}
+.flight button{border-color:#52617a}.flight .linkbtn{border:none}.meter{background:#28374a}.meter i{background:#d6b77a;animation:fill .6s ease-out;transform-origin:left}.seat,.seats,hr{border-color:#435269}
+.route b,.id,.board button,.deckhead small,.stage small,.itinerary small,.stamp{font-family:Consolas,monospace;letter-spacing:.05em}
+.stage{position:relative;overflow:hidden;isolation:isolate}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.runway,.welcome{position:fixed;inset:0;z-index:20;background:linear-gradient(#142540 5%,#be8367 49%,#edbd8d 54%,#202738 55%,#080a0f);min-height:380px;overflow:auto}
+.runway:before,.runway:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,#050912c9,transparent 66%),linear-gradient(0deg,#04070ede,transparent 36%,transparent 75%,#0609109c)}
+.runway:after{background:#fff6e8;opacity:var(--cloud,0);z-index:4}
+.topdeck,.copy,.controls,.signal,.zoom{position:absolute;z-index:3}
+.topdeck,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;inset:4% 5% auto}
+.topdeck strong{letter-spacing:.23em;font:600 17px monospace}
+.topdeck button,.controls button:not(.launch),.tools button,.zoom button{background:#080d19ba;border-color:#ffffff40;color:#f5f4f0;backdrop-filter:blur(12px)}
+.copy{top:22%;left:6%;pointer-events:none;text-shadow:0 2px 24px #050910}
+.copy small,.welcome small,.deckhead small,.itinerary small{color:#f0cf91;text-transform:uppercase;letter-spacing:.16em;font-size:12px}
+.copy h1{margin:20px 0;max-width:11em;font-size:clamp(45px,5.4vw,95px)}.copy em{color:#ffe2af}
+.controls{top:auto;bottom:7%;justify-content:center}.launch{padding-inline:25px}.launch:before{content:"";width:8px;height:8px;background:#152039;box-shadow:0 0 0 4px #101b3028;border-radius:50%;animation:pulse 2s infinite}
+.signal{bottom:-26px;font-size:13px;color:white}.ready .signal{display:none}
+.welcome{display:grid;place-items:center;background:radial-gradient(ellipse at 75% 65%,#edbe8a88,transparent 48%),linear-gradient(#17253b,#52687c 57%,#f7ceb1 68%,#f4ece4)}
+.welcome>div{padding:clamp(24px,5vw,65px);width:min(92%,680px);border-radius:44px;background:#0b1322ed;box-shadow:0 0 0 12px #ffffff22,0 18px 90px #0d1724a8}
+.welcome h1,.deckhead h1{margin-top:16px}.deckhead{margin:20px 0 26px}.tools,.extras{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.extras a{font-size:14px}
+.search{position:relative;z-index:5;margin:20px 0;padding:22px}.search .prefs{grid-column:1/-1;grid-row:2;padding:12px 0 0;margin-top:6px}.prefs summary{font-size:14px;color:#c2cee0}.prefs .row{margin:14px 0}
+.atlas{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;background:radial-gradient(ellipse at 30% 55%,#193452,#060b14 67%);border-radius:12px}
+.earth{height:460px;background-image:radial-gradient(#ffffff55 .7px,transparent 1px);background-size:53px 73px}
+.earth canvas{touch-action:none;cursor:grab}.zoom{bottom:12px;right:12px}.zoom button{width:44px}.earth .signal{bottom:15px;left:12px}
+.itinerary{padding:24px}.itinerary h2{margin:14px 0;font:32px Georgia}.itinerary p{margin:15px 0;color:#b3bfd2}.itinerary button,.board button{height:auto;min-height:46px;padding:10px;margin:3px}
+.board button{width:100%;text-align:left;justify-content:start;white-space:pre-wrap}.board h3{margin-top:26px}.stamp{display:inline-block;padding:16px;border:2px dashed #d6b77a;color:#d6b77a;border-radius:50%;transform:rotate(-6deg)}
+@keyframes fill{from{transform:scaleX(0)}}@keyframes pulse{50%{box-shadow:0 0 0 10px #0b162b05}}
+@media(max-width:740px){
+.atlas{display:block}.earth{height:330px}.topdeck button,.controls button,.tools button{font-size:13px;padding-inline:10px}.copy{top:21%}.copy h1{font-size:clamp(34px,9vw,52px);margin:10px 0}.copy p{font-size:14px}.controls{bottom:8%}.search{padding:13px}.welcome form button{width:100%}.prefs .row label{min-width:125px}.itinerary{padding:18px}.stage .signal{font-size:11px}
+}
+@media(max-height:580px){.copy h1{font-size:32px;margin:5px 0}.copy{top:27%}.controls{bottom:6%}.copy p{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.dates{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.dates button{margin:0}
+.earth.fallback{height:195px;background:radial-gradient(circle at center,#28496b 0,#132d4d 74px,transparent 76px)}
+.fallback .zoom{display:none}
+.stage button:focus-visible{outline:3px solid #fff}
+.runway.ready canvas:hover{cursor:pointer}
+.day:focus-within,.picker:focus-within{outline-color:#78bfff}
+.board h2{margin-top:10px}
+.search .prefs{grid-row:auto}.search form>.primary{order:1}.search form>.prefs{order:2}
+@media(max-width:740px){.search form>.primary{grid-column:1/-1}.search form>.prefs{grid-row:auto}.controls .launch{font-size:13px}.controls button{padding-inline:10px}}
+.terminal{min-height:470px;background:#142238;display:grid;align-items:center;padding:26px}.gates{position:relative;z-index:2;background:#080a0fd9;padding:18px;max-width:310px}.gates button{width:100%;margin:3px 0;text-align:left;justify-content:start}.terminal .signal{bottom:3px;left:22px}
+.menuTrigger{border:none;background:transparent;width:44px;padding:0}
+.menuTrigger svg,#travel svg{width:22px;height:22px;flex:none}
+header .brandBlock{display:flex;align-items:center;gap:8px}
+html:has(#travel[open]){overflow:hidden}
+#travel{position:fixed;inset:0 auto 0 0;margin:0;width:min(330px,94vw);height:100%;max-height:none;max-width:none;border:none;padding:0 14px 24px;background:#101a2a;color:#f4f7ff;box-shadow:10px 0 50px #03102438;overscroll-behavior:contain;color-scheme:dark}
+#travel::backdrop{background:#06132887}
+#travel button{background:transparent;color:inherit;border:none;display:flex;justify-content:flex-start;gap:18px;align-items:center;width:100%;height:auto;min-height:48px;padding:10px 15px;font-size:15px;font-weight:500;text-align:left;box-shadow:none}
+#travel button svg{color:#92aac6}
+#travel button:is(:hover,[aria-current]){background:#223750;color:white}
+#travel button[aria-current]{box-shadow:inset 3px 0 #63cbff;font-weight:700}
+#travel button:is(:hover,[aria-current]) svg,#travel strong{color:#78d6ff}
+#travel .menuTop{display:flex;align-items:center;gap:8px;padding:10px 0;font-size:21px;letter-spacing:-.6px;position:sticky;top:0;background:#101a2a;z-index:1}
+#travel .menuTop button{width:48px;padding:12px}
+#travel hr{border:0;border-top:1px solid #314056;margin:10px 4px}
+#travel article{padding:16px 10px;overflow-wrap:anywhere}
+#travel h2{font-size:23px;color:white}
+#travel p,#travel label{font-size:14px;color:#bbcbde}
+#travel label{display:block;margin:16px 0;width:100%}
+#travel :is(select,input,textarea){display:block;appearance:auto;background:#1c2c41;color:white;width:100%;margin-top:6px;border:1px solid #435875;border-radius:10px;padding:10px;font:inherit}
+#travel output{display:block;padding:16px;background:#1b3049;border-radius:14px;line-height:1.6}
+#travel output strong{display:block;font-size:21px}
+#travel article button{background:#264466;margin-top:8px;justify-content:space-between}
+#travel article button:hover{background:#325881}
 </style></head><body>
+<dialog id="travel" aria-label="Travel menu" onclick="if(event.clientX>this.getBoundingClientRect().right)this.close()"></dialog>
 <aside></aside><div class="head"><header></header></div>
 <main tabindex="-1"><div class="loader" role="status">Opening FlyTogether…</div></main>
 <footer></footer><div id="toast" role="status"></div>
@@ -174,29 +261,6 @@ const symbols={
  back:'M20 12H4m6-6-6 6 6 6'
 }
 const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="'+(k==='plane'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[k]+'"/></svg>'
-const sky=`<svg class="sky" aria-hidden="true" viewBox="0 0 610 330" preserveAspectRatio="xMidYMid slice">
-<defs>
-<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#92cfff"/><stop offset="1" stop-color="#78baf1" stop-opacity="0"/></linearGradient>
-<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f4fcff"/><stop offset=".75" stop-color="#acc9ef"/><stop offset="1" stop-color="#5284c2"/></linearGradient>
-<linearGradient id="wing"><stop stop-color="#5688c7"/><stop offset="1" stop-color="#eefaff"/></linearGradient>
-<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdda0"/><stop offset="1" stop-color="#ffe2ae" stop-opacity=".02"/></linearGradient>
-</defs>
-<circle cx="470" cy="128" r="102" fill="url(#sun)" opacity=".85"/>
-<g fill="none" stroke="#b5ddff" opacity=".24"><circle cx="470" cy="128" r="130"/><circle cx="470" cy="128" r="161"/><circle cx="470" cy="128" r="208"/></g>
-<path d="M45 310Q95 245 181 249Q205 197 279 213Q318 170 387 194Q432 145 505 157Q547 93 650 137V350H0" fill="url(#haze)" opacity=".44"/>
-<path d="M130 330Q180 263 292 261Q333 220 417 236Q486 181 534 211Q578 169 630 191V360" fill="url(#haze)" opacity=".67"/>
-<path d="M-5 97Q69 262 227 180" fill="none" stroke="#ffdc97" stroke-width="2.3" stroke-dasharray="7 8" stroke-linecap="round"/>
-<g transform="translate(354 137) rotate(-19)">
-<path d="M24-8 -58-90 -79-91 -38-9" fill="url(#wing)" stroke="#d9efff"/>
-<path d="M-107-4 -146-55 -129-55 -76-5" fill="#153e8c"/><path d="M-140-47h18l15 14h-22" fill="#ffcc62"/>
-<path d="M-131-3 -91-14Q-65-19 104-18Q129-18 141-7Q162 1 141 7Q121 15 92 15H-50Q-89 13-131-3" fill="url(#body)"/>
-<path d="M110-15 127-13 138-6 117-8Z" fill="#264473"/>
-<path d="M-78-6H101" stroke="#2f537e" stroke-width="3.5" stroke-dasharray="1 7" stroke-linecap="round"/>
-<path d="M-121 1 -152 19 -133 21 -84 5" fill="url(#wing)"/>
-<path d="M-22 6 -100 90 -78 91 47 5" fill="url(#body)" stroke="#e4f5ff"/>
-<path d="M-98 90 -104 76 -96 78 -82 90" fill="#ffc154"/>
-<path d="M-21 30H8Q15 30 15 43Q12 52-15 46L-28 40Z" fill="#103b7e"/><ellipse cx="9" cy="40" rx="6" ry="10" fill="#082552" stroke="#c6dcfa" stroke-width="2"/>
-</g></svg>`
 const airports={BLR:'Bengaluru',DEL:'New Delhi',BOM:'Mumbai',GOI:'Goa',HYD:'Hyderabad',MAA:'Chennai',CCU:'Kolkata',COK:'Kochi',PNQ:'Pune',JAI:'Jaipur',AMD:'Ahmedabad',GAU:'Guwahati',VGA:'Vijayawada',VTZ:'Visakhapatnam',LHR:'London Heathrow',DXB:'Dubai'}
 function place(s){
  const v=s.trim(),alias=({bangalore:'Bengaluru',delhi:'New Delhi'})[v.toLowerCase()]
@@ -215,8 +279,8 @@ async function send(action='read',data={},next=page){
  const result=await (await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,action}),signal:AbortSignal.timeout(10000)})).json()
  if(result.error)throw Error(result.error)
  D=result
- if(action==='logout'){pending='';resetFilters()}
- if(action==='login')pending=''
+ if(action==='logout'){deck='quick';pending='';resetFilters()}
+ if(action==='login'){pending='';if(deck==='intro')deck='quick'}
  go(next,action==='read'?'replace':'push')
  if(action!=='read')msg(({login:'Signed in',join:'You joined the group',logout:'Signed out',vote:'Vote saved',create:'Group created',auto:'Travel group ready',staff:'Demo desk opened'})[action]||'Saved')
  }catch(err){
@@ -227,6 +291,7 @@ async function send(action='read',data={},next=page){
 const slug=n=>n.startsWith('groups/')?n:n.toLowerCase().replaceAll(' ','-')
 const href=n=>'#/'+(n==='Explore'?'':slug(n))
 function go(n,mode='push'){
+ if(n!=='Explore'&&deck==='intro')deck='quick'
  const changed=n!==page
  page=n
  render()
@@ -251,18 +316,20 @@ function syncPicker(select){
 const sel=(k,t,list,v)=>'<label>'+t+picker('name="'+k+'"',options(list,v),list.includes(v)?v:list[0])+'</label>'
 function form(t,html,a,p={},n=page){
  const i=actions.push(x=>typeof a==='function'?a(x):send(a,{...p,...x},n))-1
- return '<form onsubmit="event.preventDefault();actions['+i+'](Object.fromEntries(new FormData(this)))">'+html+'<button class="primary">'+(t==='Find groups'?icon('search'):'')+e(t)+'</button></form>'
+ return '<form onsubmit="event.preventDefault();actions['+i+'](Object.fromEntries(new FormData(this)))">'+html+'<button class="primary">'+(t==='Find my travel group'?icon('search'):'')+e(t)+'</button></form>'
 }
-const party=()=>field('names','Fictional names and ages, comma separated','Tara 24')
+const party=()=>field('names','Fictional names and ages, comma separated',Array.from({length:Math.min(30,+search.people||1)},(_,i)=>i?'Guest '+i+' 24':'Tara 24').join(', '))
 const card=(t,s)=>'<section><h2>'+e(t)+'</h2>'+s+'</section>'
 const route=g=>g.from+' → '+g.to
 const category=()=>sel('category','Category',['Individual','Student','Corporate','Family / Group'],D.u?.category)
 function resetFilters(){quick='All';order='Soonest departure';search={}}
-function home(){resetFilters();pending='';go('Explore');scrollTo(0,0)}
-function swapCities(b){const f=b.form.elements;[f.from.value,f.to.value]=[f.to.value,f.from.value];f.from.focus()}
+function home(){deck='quick';resetFilters();pending='';go('Explore');scrollTo(0,0)}
+function swapCities(b){const f=b.form.elements;[f.from.value,f.to.value]=[f.to.value,f.from.value];f.from.focus();syncRoute()}
 function find(x){
  x.from=place(x.from);x.to=place(x.to)
  if(!x.from||!x.to||x.from.toLowerCase()===x.to.toLowerCase())return msg('Choose two different cities.')
+ if(x.trip==='Round trip'&&(!x.returnDate||x.returnDate<x.date))return msg('Choose a return date on or after departure.')
+ remember(profileKey()+'recent',[x,...listOf('recent').filter(r=>route(r)!==route(x))].slice(0,5))
  search=x;quick='All';results()
 }
 function results(){
@@ -298,7 +365,7 @@ function openAir(input,all=false){
 }
 function pickAir(option){
  const input=option.parentElement.previousElementSibling
- input.value=airports[option.dataset.code]
+ input.value=airports[option.dataset.code];portTarget=input.id==='from'?'to':'from';syncRoute()
  input.focus()
  closeAir()
 }
@@ -322,7 +389,7 @@ function airportKey(event,input){
  list[next].scrollIntoView({block:'nearest'})
 }
 function cityBox(k,t,v){
- return '<div class="'+(k==='from'?'origin':'destination')+'"><label style="min-width:0" for="'+k+'">'+cap(k,t)+'</label><input role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="'+k+'-air" id="'+k+'" autocomplete="off" name="'+k+'" required value="'+e(v)+'" onfocus="openAir(this,true)" onclick="if(this.nextElementSibling.hidden)openAir(this,true)" oninput="openAir(this)" onkeydown="airportKey(event,this)"><ul id="'+k+'-air" class="airmenu" role="listbox" aria-label="'+t+' airports" hidden></ul></div>'
+ return '<div class="'+(k==='from'?'origin':'destination')+'"><label style="min-width:0" for="'+k+'">'+cap(k,t)+'</label><input role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="'+k+'-air" id="'+k+'" autocomplete="off" name="'+k+'" required value="'+e(v)+'" onchange="syncRoute()" onfocus="portTarget=this.id;openAir(this,true)" onclick="if(this.nextElementSibling.hidden)openAir(this,true)" oninput="openAir(this)" onkeydown="airportKey(event,this)"><ul id="'+k+'-air" class="airmenu" role="listbox" aria-label="'+t+' airports" hidden></ul></div>'
 }
 function timeField(value){
  const opts=Object.entries(timeWindows).map(([k,label])=>'<option value="'+k+'" '+((value||'Any')===k?'selected':'')+'>'+label+'</option>').join('')
@@ -335,13 +402,13 @@ function finder(){
  const flexLabels=['Exact','±1 day','±2 days','±3 days']
  const flexOptions=flexLabels.map((text,n)=>'<option value="'+n+'" '+(+s.flex===n?'selected':'')+'>'+text+'</option>').join('')
  const flex='<label>'+cap('flex','Flexibility')+picker('name="flex"',flexOptions,flexLabels[+s.flex]||'Exact')+'</label>'
- return '<section class="search" aria-label="Find travel groups">'+form('Find groups',
+ return '<section class="search" aria-label="Find travel groups">'+form('Find my travel group',
  cityBox('from','From',s.from||'Bengaluru')+'<div style="position:relative">'+swap+cityBox('to','To',s.to||'New Delhi')+'</div>'+date+flex+
- timeField(s.time)+sel('air',cap('plane','Airline'),['Any',...D.airlines],s.air),find)+'</section>'
+ timeField(s.time)+sel('air',cap('plane','Airline'),['Any',...D.airlines],s.air)+preferences(s),find)+'</section>'
 }
 function publicGroups(){
  const s=search
- return D.groups.filter(g=>!g.private&&g.stage==='Open'&&g.date>=today()&&g.count<g.cap&&
+ return D.groups.filter(g=>!g.private&&g.stage==='Open'&&g.date>=today()&&g.count+(+s.people||1)<=g.cap&&(!+s.budget||!g.estFare||g.estFare<=+s.budget)&&
  (!s.from||place(s.from).toLowerCase()===place(g.from).toLowerCase()&&place(s.to).toLowerCase()===place(g.to).toLowerCase()&&Math.abs(Date.parse(g.date)-Date.parse(s.date))<=Math.min(g.flex,+s.flex)*86400000&&['time','air'].every(k=>s[k]==='Any'||g[k]==='Any'||s[k]===g[k]))&&
  (quick==='All'||(quick==='Target met'?g.count>=g.target:Date.parse(g.date)-Date.parse(today())<=14*86400000)))
  .sort((a,b)=>order==='Most joined'?b.count-a.count:order==='Seats left'?(b.cap-b.count)-(a.cap-a.count):a.date.localeCompare(b.date))
@@ -365,11 +432,16 @@ function flight(g,detail=false){
  '<div class="seats"><div class="spread"><strong>'+g.count+' joined</strong><span>'+left+' of '+g.cap+' seats left</span></div>'+
  '<div class="meter" aria-hidden="true"><i class="'+(met?'done':'')+'" style="width:'+Math.min(100,100*g.count/g.cap)+'%"></i></div>'+
  '<small>'+(met?'Target of '+g.target+' reached':(g.target-g.count)+' more to reach target of '+g.target)+'</small></div>'+
- '<div class="spread">'+costHtml+cta+'</div></article>'
+ '<div class="spread">'+costHtml+cta+'</div>'+extras(g)+'</article>'
 }
 function support(){return (D.u?card('Contact support',form('Send sample',sel('channel','Channel',['Live chat','WhatsApp','Email','Contact form'])+field('message','Message'),'ticket')):'')+D.tickets.map(t=>card(t.channel+' · '+t.status,t.messages.map(e).join('<br>')+form('Reply',field('message','Reply')+(D.u?'':sel('status','Status',['Open','Escalated','Resolved'])),'reply',{ticket:t.id}))).join('')}
 const quote=q=>e(q.air+' · '+q.time+' · '+q.bags+' · '+q.terms)+' <b>'+money(q.fare)+'/seat</b>'
 function passenger(){
+ const u=D.u
+ if(page==='My groups')return lounge()+journeys()
+ return journeys()
+}
+function journeys(){
  const u=D.u
  if(page==='Support')return support()
  if(page==='Notifications')return card('Simulated deliveries',u.alerts.map(e).join('<hr>'))
@@ -378,7 +450,7 @@ function passenger(){
  let p={group:g.id},s=m.status
  if(page==='Voting'&&g.stage!=='Voting'||page==='Payments'&&!m.total||page==='Bookings'&&!m.ticket)return ''
  let h=e(dateText(g.date)+' · '+g.stage+' · '+s+' · '+m.names.join(', '))+'<p>'+g.count+' travellers · target '+g.target+'</p>'
- if(g.code)h+='Invite code '+e(g.code)
+ if(g.code)h+='Invite code '+e(g.code)+' '+btn('Copy invite code',()=>navigator.clipboard.writeText(g.code).then(()=>msg('Invite code copied')))
  if(g.stage==='Below target')h+=form('Save choice',sel('choice','Preference',['Extend','Alternative fare','Applicable refund'],m.choice),'choice',p)
  if(g.stage==='Voting'&&!m.closed)h+=g.quotes.map((q,i)=>'<hr>'+quote(q)+'<br>'+m.names.map((name,j)=>act((m.votes[j]==i?'✓ ':'Vote for ')+name,'vote',{...p,index:i,person:j})).join(' ')).join('')
  if(m.total)h+='<hr>'+quote(g.final)+'<p>Fare '+money(m.fare)+' + service '+money(m.fee)+' = '+money(m.total)+' · Paid '+money(m.paid)+' · Deposit '+money(m.deposit)+'</p>'
@@ -424,17 +496,151 @@ function steps(title="How it works"){return '<section class="steps"><h2>'+title+
 ].map(([t,p],i)=>'<li><strong>'+(i+1)+'</strong><div><h3>'+t+'</h3><small>'+p+'</small></div></li>').join('')+'</ol></section>'}
 function signin(target){pending=target;go('Sign in')}
 function startGroup(){D.u?go('Start a group'):signin('Start a group')}
+const geo={BLR:[13.2,77.7],DEL:[28.56,77.1],BOM:[19.09,72.87],GOI:[15.38,73.83],HYD:[17.24,78.43],MAA:[12.99,80.17],CCU:[22.65,88.45],COK:[10.15,76.4],PNQ:[18.58,73.92],JAI:[26.82,75.81],AMD:[23.07,72.63],GAU:[26.11,91.59],VGA:[16.53,80.8],VTZ:[17.72,83.22],LHR:[51.47,-.45],DXB:[25.25,55.36]}
+const airportNames=['Kempegowda','Indira Gandhi','Chhatrapati Shivaji Maharaj','Dabolim','Rajiv Gandhi','Chennai','Netaji Subhas Chandra Bose','Cochin','Pune','Jaipur','Sardar Vallabhbhai Patel','Lokpriya Gopinath Bordoloi','Vijayawada','Visakhapatnam','Heathrow','Dubai']
+const readLocal=k=>{try{return JSON.parse(localStorage.getItem('ft.sky.'+k))}catch{return null}}
+function remember(k,v){try{localStorage.setItem('ft.sky.'+k,JSON.stringify(v))}catch{}}
+const profileKey=()=>D?.who||'visitor'
+const listOf=k=>readLocal(profileKey()+k)||[]
+let deck=readLocal('seen')?'quick':'intro',sceneHandle,sceneToken=0,flightLoad,ambience,portTarget='from',guestName=readLocal('name')||''
+const nick=()=>String(D?.u?.name||guestName||'').split(' ')[0]
+function closeDeck(){sceneToken++;sceneHandle?.stop();sceneHandle=null;if(ambience){ambience.close();ambience=null}}
+function audioToggle(b){
+ if(ambience){ambience.close();ambience=null;b.textContent='Sound off';return}
+ const c=ambience=new AudioContext(),gain=c.createGain()
+ gain.gain.value=.014;gain.connect(c.destination)
+ for(let f of [58,87,116]){const osc=c.createOscillator();osc.frequency.value=f;osc.connect(gain);osc.start()}
+ b.textContent='Sound on'
+}
+function switchDeck(mode){
+ remember('seen',true);deck=mode
+ if(page!=='Explore')go('Explore');else render()
+ scrollTo(0,0)
+ if(mode==='quick')document.querySelector('#from')?.focus?.()
+ if(mode==='welcome')document.querySelector('#firstName')?.focus?.()
+}
+function takeoff(){
+ if(!sceneHandle||matchMedia('(prefers-reduced-motion: reduce)').matches)return switchDeck('welcome')
+ sceneHandle.take()
+ const b=document.querySelector('.launch');b.disabled=true;b.textContent='Ascending…'
+}
+const loadAsset=src=>new Promise((resolve,reject)=>{let s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src=src;document.head.appendChild(s)})
+async function mountDeck(){
+ if(typeof window==='undefined'||!document.createElement)return
+ const host=main.querySelector('.stage')
+ if(!host)return
+ const token=sceneToken
+ try{
+  if(!window.WebGLRenderingContext)throw Error()
+  flightLoad??=loadAsset(window.threeFile||'assets/three.min.js').then(()=>loadAsset(window.sceneFile||'assets/flight.js'))
+  await flightLoad
+  if(token!==sceneToken||!host.isConnected)return
+  sceneHandle=window.flightScene(host,deck,()=>switchDeck('welcome'))
+  host.classList.add('ready')
+  if(deck==='earth')syncRoute()
+ }catch{
+  if(token!==sceneToken)return
+  host.querySelector('canvas')?.remove();host.classList.add('fallback')
+  host.querySelector('.signal').textContent='Lightweight view · 3D unavailable'
+  const cta=host.querySelector('.launch')
+  if(cta)cta.textContent='Continue to boarding'
+  if(deck==='earth')syncRoute()
+ }
+}
+function intro(){
+ return '<div class="stage runway"><div class="topdeck"><strong>FLYTOGETHER</strong><div><button onclick="audioToggle(this)">Sound off</button><button onclick="this.closest(\'.stage\').classList.toggle(\'night\')">Day / night</button><button onclick="switchDeck(\'quick\')">Skip intro</button></div></div><div class="copy"><small>01 &nbsp; / &nbsp; DEPARTURES</small><h1>The world is closer<br><em>than you think.</em></h1><p>Every journey begins together.</p></div><div class="controls"><button class="launch" onclick="takeoff()">Tap the aircraft to take off</button><button onclick="switchDeck(\'quick\')">Quick search</button><span class="signal">Preparing runway…</span></div></div>'
+}
+function welcome(){
+ return '<div class="welcome"><div><small>02 &nbsp; / &nbsp; ABOVE THE CLOUDS</small><h1>Welcome aboard.</h1>'+form('Continue','<label>What should we call you?<input maxlength="32" id="firstName" name="first" placeholder="First name" required value="'+e(guestName)+'"></label>',x=>{guestName=x.first.trim();remember('name',guestName);switchDeck('earth')})+btn('Continue as guest',()=>{guestName='';remember('name','');switchDeck('earth')},'linkbtn')+'</div></div>'
+}
+function airportDeck(){
+ const greeting=nick()?'Wonderful to have you aboard, '+e(nick())+'.':'Fly together. Go further.'
+ const tools='<div class="tools">'+(D.who?'':btn('Replay takeoff',()=>switchDeck('intro')))+btn('Airport tour',()=>switchDeck('terminal'))+btn(deck==='earth'?'Quick search':'Flight map',()=>switchDeck(deck==='earth'?'quick':'earth'))+btn('Departure board',()=>switchDeck('board'))+btn('Travel lounge',()=>switchDeck('lounge'))+'</div>'
+ const top='<div class="deckhead"><div><small>FLYTOGETHER &nbsp; / &nbsp; '+e(greeting)+'</small><h1>Where shall we fly today?</h1></div>'+tools+'</div>'
+ if(deck==='terminal')return top+'<div class="stage terminal"><div class="gates"><small>CONCOURSE A · DEMO</small>'+btn('A1 · Departure board',()=>switchDeck('board'))+btn('A2 · Flight map',()=>switchDeck('earth'))+btn('A3 · Lounge & passport',()=>switchDeck('lounge'))+btn('Information desk',()=>go('How it works'))+btn('Day / night',()=>document.querySelector('.terminal').classList.toggle('night'))+btn('Quick search',()=>switchDeck('quick'))+'</div><span class="signal">Opening terminal…</span></div>'
+ if(deck==='board')return top+board()
+ if(deck==='lounge')return top+lounge()
+ if(deck!=='earth')return top
+ return top+'<div class="atlas"><div class="stage earth"><div class="zoom"><button aria-label="Zoom in" onclick="sceneHandle?.zoom(-.28)">+</button><button aria-label="Zoom out" onclick="sceneHandle?.zoom(.28)">−</button></div><span class="signal">Loading Earth…</span></div><div class="itinerary"><small>03 / GROUP FLIGHT MAP · DEMO</small><div id="mapinfo" aria-live="polite"></div><p>Drag to rotate. Tap a marker to choose an airport or use the fields below.</p>'+btn('Swap airports',()=>swapCities(document.querySelector('.swap')))+btn('Browse routes',()=>switchDeck('board'))+'</div></div>'
+}
+function choosePort(k){
+ const input=document.getElementById(portTarget)
+ input.value=airports[k];portTarget=portTarget==='from'?'to':'from';syncRoute()
+}
+function syncRoute(){
+ if(deck!=='earth')return
+ const a=airport(document.querySelector('#from').value),b=airport(document.querySelector('#to').value)
+ const el=document.getElementById('mapinfo')
+ sceneHandle?.focus(a,b)
+ const name=k=>e(airportNames[Object.keys(geo).indexOf(k)])+' · '+e(airports[k])+', '+(k==='DXB'?'UAE':k==='LHR'?'UK':'India')
+ let html='<h2>'+ (portTarget==='from'?'Where are you flying from?':'Where would you love to go?')+'</h2>'
+ if(geo[a]&&geo[b]&&a!==b){
+  const [x,y]=geo[a].map(v=>v*Math.PI/180),[z,w]=geo[b].map(v=>v*Math.PI/180)
+  const distance=Math.round(6371*Math.acos(Math.min(1,Math.sin(x)*Math.sin(z)+Math.cos(x)*Math.cos(z)*Math.cos(y-w))))
+  const minutes=Math.round(distance*60/800+30)
+  const found=D.groups.filter(g=>!g.private&&g.stage==='Open'&&g.date>=today()&&g.count<g.cap&&airport(g.from)===a&&airport(g.to)===b)
+  html+='<h2>'+a+' — '+b+'</h2>'+name(a)+'<br>'+name(b)+'<p>≈ '+distance.toLocaleString('en-IN')+' km · '+Math.floor(minutes/60)+'h '+minutes%60+'m estimated</p>'
+  html+=found.length?found.map(g=>'<button onclick="go(\'groups/'+g.id+'\')">'+dateText(g.date)+' · '+g.count+'/'+g.target+' joined · '+(g.count>=g.target?'Target met':(g.target-g.count)+' needed')+(g.estFare?' · Est. '+money(g.estFare):'')+'</button>').join(''):'No open groups on this route yet.'
+ }else html+='<p>Choose two different mapped airports. Other cities are still searchable.</p>'
+ el.innerHTML=html
+}
+function availability(){
+ if(!search.from)return ''
+ const {from,to,date}=search
+ const dates=Array.from({length:7},(_,i)=>new Date(Date.parse(date)+(i-3)*86400000).toISOString().slice(0,10)).filter(d=>d>=today())
+ return '<div class="dates" aria-label="Route availability">'+dates.map(d=>{
+ const count=D.groups.filter(g=>!g.private&&g.stage==='Open'&&g.count<g.cap&&g.date===d&&g.from.toLowerCase()===from.toLowerCase()&&g.to.toLowerCase()===to.toLowerCase()).length
+ return btn(dateText(d).slice(0,-5)+' · '+count,()=>find({...search,date:d,flex:'0'}),d===date?'primary':'',dateText(d)+', '+count+' route groups')
+ }).join('')+'</div><small>Open groups by departure date, before other filters</small>'
+}
+function board(){
+ return '<section class="board"><h2>Departures · demo</h2>'+publicGroups().map(g=>btn(dateText(g.date)+'   '+route(g)+'   ·   '+g.count+' / '+g.cap+'   ·   '+(g.count>=g.target?'Target met':'Forming'),()=>go('groups/'+g.id))).join('')+btn('Information desk',()=>go('How it works'))+'</section>'
+}
+function toggleSave(g){
+ const ids=listOf('saved')
+ remember(profileKey()+'saved',ids.includes(g.id)?ids.filter(i=>i!==g.id):[...ids,g.id]);render()
+}
+function lounge(){
+ const mine=D.groups.flatMap(g=>g.mine.map(m=>({g,m})))
+ const stamped=mine.filter(({m})=>m.ticket&&!m.closed)
+ const upcoming=mine.filter(({m,g})=>!m.closed&&g.date>=today()).sort((a,b)=>a.g.date.localeCompare(b.g.date))
+ return '<section class="board"><small>TRAVEL LOUNGE</small><h2>'+e(nick()||'Guest')+' · Digital passport</h2>'+
+ (upcoming.length?upcoming.map(({g,m})=>btn(route(g)+' · '+Math.round((Date.parse(g.date)-Date.parse(today()))/86400000)+' days · '+m.status,()=>go('My groups'))).join(''):'No upcoming trips.')+
+ '<h3>Demo ticket stamps</h3>'+(stamped.map(({g})=>'<span class="stamp">'+e(airport(g.to)||g.to)+' · '+dateText(g.date)+'</span>').join('')||'Stamps appear when sample tickets are issued.')+
+ '<h3>Saved groups</h3>'+(D.groups.filter(g=>listOf('saved').includes(g.id)).map(g=>btn(route(g),()=>go('groups/'+g.id))).join('')||'Choose Save on a group to keep it here.')+
+ '<h3>Recent searches</h3>'+listOf('recent').map(s=>btn(route(s)+' · '+dateText(s.date),()=>{deck='quick';find(s)})).join('')+'</section>'
+}
+function sharing(g){
+ const link=location.href.split('#')[0]+'#/groups/'+g.id
+ const text='FlyTogether demo · '+route(g)+' · '+dateText(g.date)+' '+link
+ if(navigator.share)navigator.share({title:'FlyTogether',text}).catch(()=>{})
+ else navigator.clipboard?.writeText(text).then(()=>msg('Group link copied')).catch(()=>prompt('Copy group details',text))||prompt('Copy group details',text)
+}
+function extras(g){
+ const solo=g.savePct?Math.round(g.estFare/(1-g.savePct/100)):0
+ return (solo?'<small>Illustrative solo fare '+money(solo)+' · Save about '+money(solo-g.estFare)+' per seat</small>':'')+
+ '<div class="extras">'+btn(listOf('saved').includes(g.id)?'Unsave':'Save',()=>toggleSave(g),'linkbtn')+btn('Share',()=>sharing(g),'linkbtn')+
+ '<a href="https://wa.me/?text='+encodeURIComponent('FlyTogether demo · '+route(g)+' · '+dateText(g.date)+' '+(typeof location!=='undefined'&&location.href?location.href.split('#')[0]:'')+'#/groups/'+g.id)+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>'
+}
+function preferences(s){
+ return '<details class="prefs" '+(s.trip==='Round trip'?'open':'')+'><summary>Trip options · passengers, cabin &amp; budget</summary><div class="row">'+
+ sel('trip','Trip',['One way','Round trip'],s.trip)+'<label>Return date<input type="date" name="returnDate" value="'+e(s.returnDate)+'"></label><label>Travellers<input name="people" min="1" max="30" type="number" value="'+e(s.people||1)+'"></label>'+sel('cabin','Cabin preference',['Economy','Premium economy','Business'],s.cabin)+'<label>Budget per seat ₹<input name="budget" min="1" type="number" value="'+e(s.budget)+'"></label></div><small>Cabin is a planning preference. Return journeys use two separate groups. Budget excludes known estimates above your limit.</small></details>'
+}
+
 function explore(){
+ if(typeof document.createElement==='function'&&deck==='intro'&&!D.who)return intro()
+ if(deck==='welcome')return welcome()
  const s=search,groups=publicGroups(),n=groups.length
  const title=s.from||quick!=='All'?n+' matching group'+(n===1?'':'s'):'Explore open groups'
  const reset=()=>{resetFilters();results()}
- const heading='<div class="topline"><h2 aria-live="polite" tabindex="-1" id="count">'+title+'</h2><div class="actions">'+(s.from?btn('Clear search',reset,'linkbtn'):'')+(n?btn('Start a group',startGroup):'')+'</div></div>'
+ const flip=s.trip==='Round trip'?btn('Search return · '+dateText(s.returnDate),()=>find({...s,from:s.to,to:s.from,date:s.returnDate,trip:'One way',returnDate:''})):''
+ const heading=flip+'<div class="topline"><h2 aria-live="polite" tabindex="-1" id="count">'+title+'</h2><div class="actions">'+(s.from?btn('Clear search',reset,'linkbtn'):'')+(n?btn('Start a group',startGroup):'')+'</div></div>'
  const chips=['All','Target met','Next 14 days'].map(k=>btn(k,()=>{quick=k;results()}).replace('<button','<button aria-pressed="'+(k===quick)+'"')).join('')
  const sort='<label class="sort" onchange="order=event.target.value;results()">Sort by'+picker('name="sort"',options(['Soonest departure','Most joined','Seats left'],order),order)+'</label>'
  const noMatch='<section class="empty">'+icon('search')+'<h3>No open groups'+(s.from?' for '+e(route(s)):'')+' match these filters</h3><p>Try a nearby date, choose any airline or start a new group for free.</p><div class="actions">'+btn('Reset filters',reset)+btn('Start this group',startGroup,'primary')+'</div></section>'
- return '<div class="hero">'+sky+'<h1>Fly together.<br><em>Save together.</em></h1><p>Join travellers on your route for a group fare.<br>Compare offers before you pay.</p></div>'+finder()+
+ return airportDeck()+finder()+
  '<div class="assurance">'+['Free to join','No automatic booking','You approve the final fare'].map(t=>'<span>'+icon('check')+t+'</span>').join('')+'</div>'+
- '<div id="results">'+heading+(groups.some(g=>g.estFare)?'<p class="sample-note">Fares and savings are sample estimates per traveller. Final prices depend on the airline quote.</p>':'')+(n?'<div class="subnav"><div class="filters">'+chips+'</div>'+sort+'</div>':'')+
+ '<div id="results">'+heading+availability()+(groups.some(g=>g.estFare)?'<p class="sample-note">Fares and savings are sample estimates per traveller. Final prices depend on the airline quote.</p>':'')+(n?'<div class="subnav"><div class="filters">'+chips+'</div>'+sort+'</div>':'')+
  (n?'<div class="grid">'+groups.map(g=>flight(g)).join('')+'</div>':noMatch)+'</div>'+
  (D.u?card('Have an invitation?',form('Join private group',field('code','Invitation code')+party(),'invite',{},'My groups')):'')+steps()
 }
@@ -460,6 +666,8 @@ function demoPage(){
  return back()+'<h1>Demo desk</h1><p class="intro">Choose a sample role. The Owner can change these default permissions.</p><div class="grid">'+['Owner',...D.roles].map(role=>btn(role,()=>send('staff',{role},'Overview'),'role').replace('</button>','<small>'+e(copy[role])+'</small></button>')).join('')+'</div>'
 }
 function help(){
+ if(page==='About')return back()+'<h1>About FlyTogether</h1>'+card('One route, many travellers','FlyTogether brings small parties together to request an airline group quote. Members vote and decide independently. A service fee is shown before acceptance. This prototype does not sell tickets.')
+ if(page==='Privacy')return back()+'<h1>Privacy</h1>'+card('Use fictional details only','Names, saved routes and searches use this browser. The standalone demo also keeps sample bookings here. The local server stores its booking records in SQLite. Anyone with access to this demo can open the simulated staff desk. Sharing a public route sends only its route, date and link to the app you choose.')
  return '<div class="narrow">'+back()+'<h1>'+e(page)+'</h1>'+(page==='How it works'?steps('From joining to booking'):'')+
  (page==='Demo terms'?card('Practice bookings only','Use fictional details. No money is collected, no tickets are valid for travel and no external messages are sent. Offers and discounts are never guaranteed. Demo roles have shortcuts. Do not enter personal or payment details.'):
  '<section><h2>Common questions</h2>'+
@@ -471,16 +679,96 @@ function help(){
 function pagesFor(){
  return D.u?['Explore','My groups','Voting','Bookings','Payments','Notifications','Profile','Support']:!D.who?['Explore','How it works','Sign in']:['Overview',...Object.entries({Passengers:'passengers',Groups:'groups',Airlines:'airlines',Negotiations:'airlines',Results:'owner',Bookings:'booking',Status:'status',Refunds:'owner',Revenue:'owner',Support:'support',Staff:'owner',Settings:'owner'}).filter(([k,r])=>r==='owner'?D.owner:can(r)).map(([k])=>k)]
 }
+Object.assign(symbols,{
+ menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M19 5L5 19',
+ bed:'M3 5v15m18 0v-7a3 3 0 0 0-3-3h-6v6M3 16h18M9 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ car:'M3 17v-6l3-6h12l3 6v6H3Zm0-6h18M6 14h1m10 0h1M5 17v2m14-2v2',
+ beach:'M2 10a10 10 0 0 1 19 5L2 10Zm10 3-2 8m-6 0h15M8 11q2-6 7-7 3 4 0 9',
+ earth:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+ radar:'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9',
+ heart:'M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5Z',
+ bag:'M4 7h16v13H4ZM9 7V4h6v3M8 10v7m8-7v7',
+ chat:'M3 4h18v13H9l-5 4v-4H3ZM7 9h10M7 13h6'
+})
+const travelItems=[
+ ['plane','Flights','उड़ानें'],['bed','Hotels','होटल'],['car','Car rental','कार किराया'],['beach','Flight + Hotel','उड़ान + होटल'],
+ ['earth','Explore','खोजें'],['radar','Flight tracker','उड़ान की स्थिति'],['time','Best time to travel','यात्रा का सही समय'],
+ ['heart','Wishlists','पसंदीदा'],['bag','Trips','यात्राएँ'],['earth','English','हिन्दी'],['chat','Feedback','सुझाव']
+]
+const drawer=()=>document.querySelector('#travel')
+const menuTrigger='<button class="menuTrigger" aria-label="Open travel menu" aria-haspopup="dialog" aria-controls="travel" onclick="openTravel()">'+icon('menu')+'</button>'
+function openTravel(tool=-1){
+ const box=drawer(),hi=readLocal('menuHindi')===true
+ const current=page==='Bookings'||page==='My groups'?8:page==='Explore'?({earth:4,board:5,lounge:7,quick:0}[deck]??-1):-1
+ const top='<div class="menuTop"><button aria-label="Close travel menu" onclick="drawer().close()">'+icon('close')+'</button><b>Fly<strong>Together</strong></b></div>'
+ box.innerHTML=top+(tool<0?'<div lang="'+(hi?'hi':'en')+'">'+travelItems.map(([symbol,en,hindi],i)=>
+ ([4,7,9].includes(i)?'<hr>':'')+'<button '+(current===i?'aria-current="page"':'')+' onclick="travelChoice('+i+')">'+icon(symbol)+(hi?hindi:en)+'</button>').join('')+'</div>':
+ '<button onclick="openTravel()">'+icon('back')+'All tools</button><article><h2>'+travelItems[tool][1]+'</h2>'+travelPanel(tool)+'</article>')
+ if(!box.open)box.showModal()
+ box.scrollTop=0
+ box.querySelector('button').focus({preventScroll:true})
+ if([1,2,3,5].includes(tool))updateTravel(tool)
+}
+function travelChoice(i){
+ if(![0,4,8].includes(i))return openTravel(i)
+ drawer().close()
+ if(i===8)return go(D.u?'My groups':'Sign in')
+ switchDeck(i===0?'quick':'earth')
+}
+const travelGroups=()=>D.groups.filter(g=>!g.private&&g.stage==='Open'&&g.date>=today()&&g.count<g.cap)
+function travelPanel(i){
+ if(i===9)return '<p>Menu language only. The rest of the demo stays in English.</p>'+['English','हिन्दी'].map((lang,j)=>'<button onclick="setMenuLanguage('+!!j+')">'+lang+(!!readLocal('menuHindi')===!!j?icon('check'):'')+'</button>').join('')
+ if(i===10)return '<p>Demo feedback stays in this browser. Avoid personal details.</p><form onsubmit="saveFeedback(event)"><label>Your feedback<textarea required maxlength="600" rows="5">'+e(readLocal(profileKey()+'feedback'))+'</textarea></label><button>Save on this device</button><div role="status"></div></form>'
+ let groups=travelGroups()
+ if(i===7)groups=D.groups.filter(g=>!g.private&&listOf('saved').includes(g.id))
+ if(i===6||i===7){
+  if(i===6)groups=groups.filter(g=>g.estFare).sort((a,b)=>a.estFare-b.estFare)
+  const intro=i===6?'Open departures by lowest sample fare per person. Compare dates on the same route.':'Groups you saved in this browser.'
+  return '<p>'+intro+'</p>'+(groups.map(g=>'<button data-id="'+e(g.id)+'" onclick="openTravelGroup(this.dataset.id)"><span>'+e(route(g))+'<br>'+dateText(g.date)+'</span>'+(g.estFare?'<strong>'+money(g.estFare)+'</strong>':'')+'</button>').join('')||'<p>'+(i===7?'Choose Save on a flight group to add it here.':'No estimated fares available.')+'</p>')
+ }
+ if(i===5)return '<p>Demo group status only. Live airline tracking is unavailable.</p><label>Group ID<input placeholder="FT-1048" oninput="updateTravel(5)" value="'+e(groups[0]?.id||'')+'"></label><output></output>'
+ const car=i===2,bundle=i===3
+ if(bundle)groups=groups.filter(g=>g.estFare)
+ if(bundle&&!groups.length)return '<p>No groups with estimated fares available.</p>'
+ const places=bundle?groups.map(g=>route(g)+' · '+dateText(g.date)):Object.values(airports).filter(x=>!['London Heathrow','Dubai'].includes(x))
+ return '<p>Sample budget for one traveller. No live inventory or reservations.</p><div oninput="updateTravel('+i+')"><label>'+(bundle?'Departure':car?'Pickup city':'City')+'<select>'+options(places,search.to)+'</select></label><label>'+(car?'Car per day':'Room per night')+'<select>'+options(car?['Compact · ₹1,500','SUV · ₹2,800']:['Standard · ₹2,000','Premium · ₹4,500'])+'</select></label><label>'+(car?'Days':'Nights')+'<input type="number" min="1" max="30" value="2" required></label></div><output></output>'
+}
+function setMenuLanguage(value){remember('menuHindi',value);openTravel()}
+function openTravelGroup(id){drawer().close();go('groups/'+id)}
+function updateTravel(i){
+ const box=drawer(),input=box.querySelector('input'),out=box.querySelector('output')
+ if(!out)return
+ if(i===5){
+  const g=D.groups.find(g=>!g.private&&g.id===input.value.trim().toUpperCase())
+  out.innerHTML=g?'<strong>'+e(route(g))+'</strong>'+dateText(g.date)+'<br>'+e(g.stage)+' · '+g.count+' joined · Target '+g.target:'Enter a public FlyTogether group ID.'
+  return
+ }
+ if(!input.checkValidity()){out.textContent='Choose a whole number from 1 to 30.';return}
+ const [city,tier]=box.querySelectorAll('select')
+ const cost=Number(input.value)*(i===2?[1500,2800]:[2000,4500])[tier.selectedIndex]
+ const fare=i===3?travelGroups().filter(g=>g.estFare)[city.selectedIndex].estFare:0
+ out.innerHTML=e(city.value)+'<strong>'+money(cost+fare)+'</strong>'+(fare?money(fare)+' flight + '+money(cost)+' stay':'Estimated '+(i===2?'rental':'stay')+' total')
+}
+function saveFeedback(event){
+ event.preventDefault()
+ const form=event.target,value=form.querySelector('textarea').value.trim(),key=profileKey()+'feedback'
+ if(value)remember(key,value)
+ form.querySelector('[role=status]').textContent=!value?'Enter a comment.':readLocal(key)===value?'Saved locally.':'Browser storage unavailable.'
+}
 function render(){
+ closeDeck()
  actions=[]
- const pages=pagesFor(),info=['How it works','Help','Demo terms'],staff=D.who&&!D.u
+ const pages=pagesFor(),info=['How it works','Help','About','Privacy','Demo terms'],staff=D.who&&!D.u
  const detail=page.startsWith('groups/')&&D.groups.find(g=>!g.private&&'groups/'+g.id===page)
  if(!pages.includes(page)&&!info.includes(page)&&!(detail&&!staff)&&!(page==='Start a group'&&D.u)&&!(page==='Demo desk'&&!D.who))page=pages[0]
  const brand='<a class="brand" href="'+(staff?'#/overview':'#/')+'" onclick="event.preventDefault();home()" aria-label="FlyTogether home">'+icon('plane')+'Fly<span>Together</span></a>'
  document.querySelector('aside').innerHTML='<div class="banner"><span>'+(D.temporary?'Demo only · Changes last until reload':'Demo only · No real payments or tickets')+'</span>'+(!D.who?nav('Demo desk'):'')+'</div>'
- document.querySelector('header').innerHTML=brand+'<nav aria-label="Main" class="'+(D.who?'multi':'guest')+'">'+pages.map(nav).join('')+'</nav>'+(D.who?'<div class="row"><small>'+e(D.who)+'</small>'+act('Sign out','logout',{},'Explore')+'</div>':'')
+ document.querySelector('header').innerHTML='<div class="brandBlock">'+(staff?'':menuTrigger)+brand+'</div>'+'<nav aria-label="Main" class="'+(D.who?'multi':'guest')+'">'+pages.map(nav).join('')+'</nav>'+(D.who?'<div class="row"><small>'+e(D.who)+'</small>'+act('Sign out','logout',{},'Explore')+'</div>':'')
  document.querySelector('footer').innerHTML='<div class="wrap"><div>'+brand+'<p>Fly together. Save together.</p><small>Fictional details only. '+(typeof mobileDemo==='function'?'Saved in this browser.':'Saved on this computer.')+'</small></div><div>'+[staff?'Overview':'Explore',...info].map(nav).join('')+'</div></div>'
  main.innerHTML=page==='Explore'?explore():page==='Sign in'?loginPage():page==='Demo desk'?demoPage():page==='Start a group'?newGroup():info.includes(page)?help():detail?'<div class="narrow">'+back()+flight(detail,true)+'<section><h2>Before joining</h2>Fares and savings shown are examples only. Joining is free. The group can request a fare once the target is reached. You decide whether to accept the exact offer.</section></div>':'<h1>'+e(page)+'</h1>'+(D.u?passenger():desk())
+ const blocking=page==='Explore'&&document.createElement&&(deck==='welcome'||deck==='intro'&&!D.who)
+ for(const k of ['.head','aside','footer']){const el=document.querySelector(k);if(el&&el!==main)el.inert=!!blocking}
+ mountDeck()
 }
 function fromURL(){
  const path=location.hash.slice(2)
@@ -488,6 +776,7 @@ function fromURL(){
  return ['Explore','Sign in','Demo desk','Help','How it works','Demo terms','Start a group','My groups','Voting','Bookings','Payments','Notifications','Profile','Support','Overview','Passengers','Groups','Airlines','Negotiations','Results','Status','Refunds','Revenue','Staff','Settings'].find(n=>slug(n)===path)||'Explore'
 }
 if(typeof window!=='undefined'){
+ if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)deck='quick'
  page=fromURL()
  window.addEventListener('hashchange',()=>{if(D){pending='';go(fromURL(),'replace')}})
  document.addEventListener?.('click',ev=>{if(!ev.target?.closest?.('.origin,.destination'))closeAir()})
